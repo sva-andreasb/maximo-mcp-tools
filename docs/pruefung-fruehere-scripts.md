@@ -91,7 +91,7 @@ Identisch bis auf Log-Zeilen, außer:
   `AMOUNT` umgestellt (per CXAISCRIPTADMIN gespeichert und per Re-Export geprüft; Zeilenenden jetzt LF).
 - Dafür musste zuerst `CXAISCRIPTADMIN` korrigiert werden (Version 0.2): `str()` auf Parametern brach bei
   Umlauten im Quelltext mit `'ascii' codec can't encode character` ab, jetzt `unicode()`.
-  Außerdem fehlt im System die IN-Variable `active`, `setactive` setzt deshalb immer auf aktiv.
+  Die IN-Variable `active` fehlte im System; Andreas hat sie am 2026-11-30 angelegt (im MCP-Schema erst nach Neuerkennung bzw. in neuer Sitzung sichtbar).
 
 ## Empfehlung
 
