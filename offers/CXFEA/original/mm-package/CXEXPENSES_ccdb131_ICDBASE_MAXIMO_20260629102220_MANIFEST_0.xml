@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PACKAGEMANIFEST>
+  <PACKAGEHEADER>
+    <PKGDEFNAME>CXEXPENSES</PKGDEFNAME>
+    <SOURCE>ccdb131_ICDBASE_MAXIMO</SOURCE>
+    <PACKAGE>CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220</PACKAGE>
+    <BASELANGUAGE>DE</BASELANGUAGE>
+    <TEXTSEARCHENABLED>0</TEXTSEARCHENABLED>
+    <CREATEBY>MAXADMIN</CREATEBY>
+    <CREATEDATE>2026-06-29T10:22:20+02:00</CREATEDATE>
+    <COMPONENTVERSION>
+      <RDBMS>DB2/AIX64 : SQL110590</RDBMS>
+      <COMPONENT NAME="IBM Maximo Service Provider" VERSION="IBM Maximo Service Provider 9.0.21 Build 20260427-1639 DB Build V9000-15 HFDB Build HF9000-10" />
+      <COMPONENT NAME="Service Portal for Maximo IT" VERSION="Service Portal for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-04 HFDB Build HF9000-01" />
+      <COMPONENT NAME="Service View for Maximo IT" VERSION="Service View for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-08 HFDB Build HF9000-02" />
+      <COMPONENT NAME="Service Desk Everyplace for Maximo IT" VERSION="Service Desk Everyplace for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7510-03" />
+      <COMPONENT NAME="IBM Endpoint Manager Integration Configuration" VERSION="IBM Endpoint Manager Integration Configuration 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7614-01" />
+      <COMPONENT NAME="Problem Management for Maximo IT" VERSION="Problem Management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7612-01" />
+      <COMPONENT NAME="User interface widgets for Maximo IT" VERSION="User interface widgets for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-01" />
+      <COMPONENT NAME="Service Catalog for Maximo IT" VERSION="Service Catalog for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-03 HFDB Build HF9000-02" />
+      <COMPONENT NAME="OSLC Support for Maximo IT" VERSION="OSLC Support for Maximo IT 9.0.45 Build 202605010902M DB Build V750-06" />
+      <COMPONENT NAME="IBM Endpoint Manager Integration Enablement" VERSION="IBM Endpoint Manager Integration Enablement 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7614-01" />
+      <COMPONENT NAME="Common process components for Maximo IT" VERSION="Common process components for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V8100-02" />
+      <COMPONENT NAME="Manage Foundation" VERSION="Manage Foundation 9.0.314 Build 20260512-1324 DB Build V9000-37 HFDB Build HF9000-15" />
+      <COMPONENT NAME="IBM Maximo Linear Management" VERSION="IBM Maximo Linear Management 9.0.314 Build 20260512-1324 DB Build V8500-01" />
+      <COMPONENT NAME="Dynamic Job Plan" VERSION="Dynamic Job Plan 9.0.314 Build 20260512-1324 DB Build V8700-01" />
+      <COMPONENT NAME="Advanced Workflow Components for Maximo IT" VERSION="Advanced Workflow Components for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7611-01" />
+      <COMPONENT NAME="Rational Team Concert and Rational ClearQuest Integration for Maximo IT" VERSION="Rational Team Concert and Rational ClearQuest Integration for Maximo IT 9.0.45 Build ICD4MAS-P90X DB Build V7511-00" />
+      <COMPONENT NAME="Service Desk Integration MEA for Maximo IT" VERSION="Service Desk Integration MEA for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7530-00" />
+      <COMPONENT NAME="Search for Maximo IT" VERSION="Search for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V8100-01" />
+      <COMPONENT NAME="Maximo Integration Framework" VERSION="Maximo Integration Framework 9.0.314 Build 20260512-1324 DB Build V9000-20 HFDB Build HF9000-06" />
+      <COMPONENT NAME="Quick Configuration for Maximo IT" VERSION="Quick Configuration for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-04" />
+      <COMPONENT NAME="IBM Maximo Mobile" VERSION="IBM Maximo Mobile 9.0.314 Build 20260511-1112 DB Build V9000-74 HFDB Build HF9000-61" />
+      <COMPONENT NAME="SLA Hold for Maximo IT" VERSION="SLA Hold for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7530-01" />
+      <COMPONENT NAME="Configuration items for Maximo IT" VERSION="Configuration items for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-00 HFDB Build HF9000-01" />
+      <COMPONENT NAME="SmartCloud Provisioning and SmartCloud Orchestration Integration" VERSION="SmartCloud Provisioning and SmartCloud Orchestration Integration 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7511-04" />
+      <COMPONENT NAME="Change management for Maximo IT" VERSION="Change management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-00 HFDB Build HF9000-03" />
+      <COMPONENT NAME="Asset Management for Maximo IT" VERSION="Asset Management for Maximo IT 9.0.45 Build 202605010902 DB Build V9000-02 HFDB Build HF9000-01" />
+      <COMPONENT NAME="Edition Integration for Maximo IT" VERSION="Edition Integration for Maximo IT 9.0.0.0 Build - DB Build V7614-01" />
+      <COMPONENT NAME="Instant Messaging for Maximo IT" VERSION="Instant Messaging for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7530-00" />
+      <COMPONENT NAME="Incident Management for Maximo IT" VERSION="Incident Management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-01" />
+      <COMPONENT NAME="Maximo Manage" VERSION="Maximo Manage 9.0.314 Build 20260512-1324 DB Build V9000-01 HFDB Build HF9000-62" />
+      <COMPONENT NAME="Configuration management for Maximo IT" VERSION="Configuration management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7610-02" />
+      <COMPONENT NAME="IBM Maximo EAM to Health Integration" VERSION="IBM Maximo EAM to Health Integration 9.0.314 Build 20260512-1324 DB Build V8400-03" />
+      <COMPONENT NAME="IBM Integration Composer for Maximo IT" VERSION="IBM Integration Composer for Maximo IT 9.0.45 Build 202605010902 DB Build V9000-01" />
+      <COMPONENT NAME="Self Serve for Maximo IT" VERSION="Self Serve for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V8100-02" />
+      <COMPONENT NAME="Maximo Application Framework" VERSION="Maximo Application Framework 9.0.314 Build 20260507-1119 DB Build V7600-36 HFDB Build HF7600-22" />
+      <COMPONENT NAME="Solution for Maximo IT" VERSION="Solution for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-00 HFDB Build HF9000-01" />
+      <COMPONENT NAME="Survey Management for Maximo IT" VERSION="Survey Management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-01" />
+      <COMPONENT NAME="IBM Maximo Asset Management Work Centers" VERSION="IBM Maximo Asset Management Work Centers 7.6.0.4 Build 20260512-1324 DB Build V7604-121" />
+      <COMPONENT NAME="Budget Application" VERSION="Budget Application 9.0.314 Build 20260512-1324 DB Build V7613-01" />
+      <COMPONENT NAME="Service Request Management for Maximo IT" VERSION="Service Request Management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7612-01" />
+      <COMPONENT NAME="Service Desk Classification Content for Maximo IT" VERSION="Service Desk Classification Content for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7511-00" />
+      <COMPONENT NAME="IBM Tpae OS/REST Framework" VERSION="IBM Tpae OS/REST Framework 9.0.314 Build 20190127-1155 DB Build V7610-38" />
+      <COMPONENT NAME="ChatOps Integration for Maximo IT" VERSION="ChatOps Integration for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-08 HFDB Build HF9000-01" />
+      <COMPONENT NAME="Self Service Center for Maximo IT" VERSION="Self Service Center for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V8100-01" />
+      <COMPONENT NAME="IBM Maximo Asset Management Scheduler" VERSION="IBM Maximo Asset Management Scheduler 9.0.314 Build 20260512-1324 DB Build V9000-29 HFDB Build HF9000-27" />
+      <COMPONENT NAME="VNC for Maximo IT" VERSION="VNC for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7612-01" />
+      <COMPONENT NAME="Release management for Maximo IT" VERSION="Release management for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-01" />
+      <COMPONENT NAME="Data Integration and Context Menu Service Configuration" VERSION="Data Integration and Context Menu Service Configuration 9.0.45 Build 20090911D2 DB Build V7117-07" />
+      <COMPONENT NAME="Instant Messaging Integration for Maximo IT" VERSION="Instant Messaging Integration for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7200-02" />
+      <COMPONENT NAME="Live Chat for Maximo IT" VERSION="Live Chat for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V8100-03" />
+      <COMPONENT NAME="IBM License Metric Tool logger" VERSION="IBM License Metric Tool logger 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V7612-01" />
+      <COMPONENT NAME="Service Desk for Maximo IT" VERSION="Service Desk for Maximo IT 9.0.45 Build Maximo-IT-90x-126-202605010811 DB Build V9000-00 HFDB Build HF9000-02" />
+      <COMPONENT NAME="Maximo Process Automation Engine" VERSION="Maximo Process Automation Engine 9.0.0 Build 20260512-1324 DB Build V9000-127" />
+    </COMPONENTVERSION>
+  </PACKAGEHEADER>
+  <PACKAGECONTENT>
+    <DDMETADATA>
+      <OBJECT COUNT="1" NAME="DMMAXRELATIONSHIP" />
+      <OBJECT COUNT="1" NAME="DMMAXOBJECTCFG" />
+    </DDMETADATA>
+    <PKGMETADATA>
+      <OBJECT COUNT="3" NAME="DMCFGGROUP" />
+      <OBJECT COUNT="1" NAME="DMPACKAGE" />
+      <OBJECT COUNT="1" NAME="DMPACKAGEDEF" />
+    </PKGMETADATA>
+    <CFGDATA>
+      <OBJECT COUNT="1" NAME="DMLAUNCHPOINT" />
+      <OBJECT COUNT="4" NAME="PMSC_ASSETATTRIBUTE" />
+      <OBJECT COUNT="1" NAME="PMSC_OFFERING" />
+      <OBJECT COUNT="2" NAME="DMSCRIPT" />
+      <OBJECT COUNT="1" NAME="DMACTION" />
+    </CFGDATA>
+    <CMPSRC />
+  </PACKAGECONTENT>
+  <PREVIEWINFO>
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_DDMETADATA_1.xml" NAME="DMMAXOBJECTCFG" />
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_DDMETADATA_2.xml" NAME="DMMAXRELATIONSHIP" />
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_CFGDATA_1.xml" NAME="DMSCRIPT" />
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_CFGDATA_2.xml" NAME="DMLAUNCHPOINT" />
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_CFGDATA_3.xml" NAME="PMSC_ASSETATTRIBUTE" />
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_CFGDATA_4.xml" NAME="DMACTION" />
+    <PACKAGEFILE FILENAME="CXEXPENSES_ccdb131_ICDBASE_MAXIMO_20260629102220_CFGDATA_5.xml" NAME="PMSC_OFFERING" />
+  </PREVIEWINFO>
+</PACKAGEMANIFEST>

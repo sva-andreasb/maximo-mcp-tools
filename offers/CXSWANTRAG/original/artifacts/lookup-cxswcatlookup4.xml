@@ -1,0 +1,18 @@
+	<table id="cxswcatlookup4" inputmode="readonly" orderby="upper(swname) asc" selectmode="single">
+		<tablebody displayrowsperpage="10" filterable="true" filterexpan-ded="true" id="cxswcatlookup4_tb">
+			<tablecol filterable="false" hidden="false" id="cxswcatlookup4_lookup_Table_tablebody_0_toggledetail" label="Info" mxevent="toggledetailstate" mxevent_desc="Details anzeigen" type="event"/>
+			<tablecol id="cxswcatlookup4_tb_tc3" label="Icon">
+				<recordimage height="32" id="cxswcatlookup4_tb_ri1" thumb-nail="true" width="32"/>
+			</tablecol>
+			<tablecol cssclass="txtbold" dataattribute="swname" id="cxswcatlookup4_tb_tc2" label="Software" mxevent="selectrecord" mxevent_desc="Wechseln zu %1" sortable="true" type="link"/>
+		</tablebody>
+		<tabledetails id="cxswcatlookup4__Table_Details">
+			<section id="cxswcatlookup4_details_sect1" label="Software-Details">
+				<sectionrow id="cxswcatlookup4_details_sect1_row1">
+					<sectioncol id="cxswcatlookup4_details_sect1_row1_col1">
+						<textbox dataattribute=" DESCRIPTION" id="cxswcatlookup4_tb_tc4" label="Beschreibung" mxevent="selectrecord" mxevent_desc="Wechseln zu %1" sortable="true" type="link"/>
+					</sectioncol>
+				</sectionrow>
+			</section>
+		</tabledetails>
+	</table>
