@@ -22,7 +22,8 @@ Zielbild: siehe [docs/zielbilder.md](../../docs/zielbilder.md#cxjump).
   2. Feld im Dialog in Section mit `sigoption="CXJUMPHIDDEN"`; Sigoption in PMSCOFFER **und SRMSSCTR**
      angelegt (Script `CXAIADDSIGOPT`), keinem gewährt. CDUISIGOPT liefert jetzt `false`, das Feld bleibt aber
      sichtbar. Laut Bundle setzt Self Serve `hidden` nur über die Zuordnung `attrspec` beim Laden der Specs.
-  Nächster Versuch bei Bedarf: Feld aus dem Dialog nehmen und Spec per Sigoption am PMSCITEMDIALOG steuern.
+  Ergebnis: das Feld im Dialog erschien **zusätzlich** zur Spezifikation (doppelt), daher wieder entfernt.
+  Stand: ein schreibgeschütztes Feld „Zielanwendung (Self Serve Sprung)“ = ASSET. Akzeptiert bis auf Weiteres.
 - Wichtig für alle Angebote: Self Serve wertet Sigoptions gegen die App **SRMSSCTR** aus, nicht PMSCOFFER.
 - `allowaddtocart=false` blendet Submit in Self Serve nicht aus (getestet, wieder auf true).
 - Submit/Cancel sind weiterhin sichtbar; ein Absenden würde einen SR erzeugen.

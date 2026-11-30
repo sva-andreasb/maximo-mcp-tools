@@ -3353,7 +3353,12 @@
 							<blankline id="ss1645532614806"/>
 						</sectioncol>
 						<sectioncol id="ss1645532597586">
-							<statictext id="CXJUMP_SS_LINK" label="&lt;a href=&quot;/maximo/ui/?event=loadapp&amp;amp;value={0}&quot; target=&quot;_top&quot; style=&quot;display:inline-block;padding:10px 16px;background:#0f62fe;color:#fff;text-decoration:none&quot;&gt;Zur Anwendung springen&lt;/a&gt;"><paramvalues id="CXJUMP_SS_LINK_P" property="label"><paramvalue dataattribute="ALNVALUE1" id="CXJUMP_SS_LINK_P0" position="0"/></paramvalues></statictext><section id="CXJUMP_SS_HIDE" sigoption="CXJUMPHIDDEN"><textbox dataattribute="ALNVALUE1" id="CXJUMP_SS_APPFIELD" inputmode="readonly" label="Zielanwendung"/></section>
+							<statictext id="CXJUMP_SS_LINK" label="&lt;a href=&quot;/maximo/ui/?event=loadapp&amp;amp;value={0}&quot; target=&quot;_top&quot; style=&quot;display:inline-block;padding:10px 16px;background:#0f62fe;color:#fff;text-decoration:none&quot;&gt;Zur Anwendung springen&lt;/a&gt;">
+								<paramvalues id="CXJUMP_SS_LINK_P" property="label">
+									<paramvalue dataattribute="ALNVALUE1" id="CXJUMP_SS_LINK_P0" position="0"/>
+								</paramvalues>
+							</statictext>
+							
 						</sectioncol>
 						<sectioncol id="ss1645532597591">
 							<blankline id="ss1645532617266"/>
