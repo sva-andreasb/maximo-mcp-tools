@@ -17,10 +17,13 @@ Zielbild: siehe [docs/zielbilder.md](../../docs/zielbilder.md#cxjump).
   Gegenprobe: Wert WOTRACK öffnete Work Order Tracking, danach wieder ASSET.
 
 ## Offen
-- Das Feld „Zielanwendung“ wird in Self Serve schreibgeschützt angezeigt. HIDDEN=1 in PMSCITEMDIALOG (von Andreas
-  in der DB geprüft) wirkt in Self Serve nicht. Ansatz: Feld steht jetzt im Dialog in einer Section mit
-  `sigoption="CXJUMPHIDDEN"`; sobald diese Sigoption in PMSCOFFER existiert und niemandem gewährt ist,
-  sollte Self Serve die Section ausblenden (Sigoptions wertet Self Serve über CDUISIGOPT aus).
+- Das Feld „Zielanwendung“ wird in Self Serve schreibgeschützt angezeigt. Versucht:
+  1. HIDDEN=1 in PMSCITEMDIALOG: wirkt in Self Serve nicht (CDUIOFF meldet `hidden:false`).
+  2. Feld im Dialog in Section mit `sigoption="CXJUMPHIDDEN"`; Sigoption in PMSCOFFER **und SRMSSCTR**
+     angelegt (Script `CXAIADDSIGOPT`), keinem gewährt. CDUISIGOPT liefert jetzt `false`, das Feld bleibt aber
+     sichtbar. Laut Bundle setzt Self Serve `hidden` nur über die Zuordnung `attrspec` beim Laden der Specs.
+  Nächster Versuch bei Bedarf: Feld aus dem Dialog nehmen und Spec per Sigoption am PMSCITEMDIALOG steuern.
+- Wichtig für alle Angebote: Self Serve wertet Sigoptions gegen die App **SRMSSCTR** aus, nicht PMSCOFFER.
 - `allowaddtocart=false` blendet Submit in Self Serve nicht aus (getestet, wieder auf true).
 - Submit/Cancel sind weiterhin sichtbar; ein Absenden würde einen SR erzeugen.
 - Im Webclient zeigt CXJumpSS jetzt Link statt Button (Webclient-Nutzer könnten auf CXOnlyLinkButton bleiben).
