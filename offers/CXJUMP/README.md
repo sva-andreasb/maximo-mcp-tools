@@ -17,8 +17,10 @@ Zielbild: siehe [docs/zielbilder.md](../../docs/zielbilder.md#cxjump).
   Gegenprobe: Wert WOTRACK öffnete Work Order Tracking, danach wieder ASSET.
 
 ## Offen
-- Das Feld „Zielanwendung (Self Serve Sprung)“ wird in Self Serve schreibgeschützt angezeigt. `hidden` lässt sich
-  per REST nicht setzen; im Angebot unter Spezifikationen „Ausgeblendet“ setzen (UI) oder anderen Weg finden.
+- Das Feld „Zielanwendung“ wird in Self Serve schreibgeschützt angezeigt. HIDDEN=1 in PMSCITEMDIALOG (von Andreas
+  in der DB geprüft) wirkt in Self Serve nicht. Ansatz: Feld steht jetzt im Dialog in einer Section mit
+  `sigoption="CXJUMPHIDDEN"`; sobald diese Sigoption in PMSCOFFER existiert und niemandem gewährt ist,
+  sollte Self Serve die Section ausblenden (Sigoptions wertet Self Serve über CDUISIGOPT aus).
 - `allowaddtocart=false` blendet Submit in Self Serve nicht aus (getestet, wieder auf true).
 - Submit/Cancel sind weiterhin sichtbar; ein Absenden würde einen SR erzeugen.
 - Im Webclient zeigt CXJumpSS jetzt Link statt Button (Webclient-Nutzer könnten auf CXOnlyLinkButton bleiben).
