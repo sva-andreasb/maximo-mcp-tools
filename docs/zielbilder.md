@@ -44,13 +44,15 @@ Self-Service-Center ist in 9.2 abgekündigt, eine Rückfallebene gibt es also ni
   Umsetzung als Static Text mit Parameter (Ziel-URL aus einem Feld des Angebots, z. B. ASSET), oder als
   Link in der Angebotsbeschreibung.
 - Ziel-URL im 9.2-Format: `…/maximo/ui/?event=loadapp&value=<APP>` (öffnet in der Manage-Shell).
-- Die Zielanwendung kommt aus einem Feld am Angebot, nicht hart codiert (Wunsch aus der Beschreibung).
+- Die Zielanwendung kommt aus einem **neuen Assetattribute** (Vorschlag `CX_JUMP_APP`, Vorgabe ASSET) als
+  Spezifikation am Angebot, nicht hart codiert. Im Ursprungssystem gibt es dafür ein Extrafeld an PMSCOFFERING;
+  Andreas ist mit dem Assetattribute einverstanden (2026-11-30).
 - Submit/Warenkorb werden für dieses Angebot ausgeblendet oder sind folgenlos (kein SR erzeugen).
 - Script CXJUMPTOAPP bleibt nur für den Webclient, Self Serve braucht kein Script.
 
 **Abnahme:** Angebot suchen, öffnen, Link anklicken, ASSET öffnet sich. Kein SR entsteht.
 
-**Offen:** Welches Angebotsfeld soll die Ziel-App halten? Muss das Öffnen im selben Tab passieren?
+**Entschieden (2026-11-30):** Ziel-App als neues Assetattribute. **Offen:** Öffnen im selben oder neuen Tab.
 
 ## CXSWANTRAG – Software-Antrag
 
@@ -61,8 +63,9 @@ Self-Service-Center ist in 9.2 abgekündigt, eine Rückfallebene gibt es also ni
   Reihenfolge Gültig ab, Gültig bis, PC-Name, Software, Lokale Installation (Ja/Nein, Domain CXYESNO).
 - **Software** ist ein Lookup auf die Table-Domain CXSWLOOKUP (nur Software mit Bild), Übernahme von SWNAME.
 - Reiter **„Bereits zugeordnete Lizenzen“** zeigt die Lizenzen der betroffenen Person (läuft schon teilweise).
-- **Bild:** Stufe 1 zeigt das Bild der gewählten Software unterhalb des Feldes an (Record Image bzw.
-  Bild-URL aus IMGLIB). Stufe 2, falls gewünscht: Bilder direkt im Lookup über eine Anpassung der Self-Serve-App.
+- **Bild im Lookup (entschieden 2026-11-30):** Die Bilder müssen schon in der Auswahl erscheinen. Das geht
+  voraussichtlich nur über eine Anpassung der Self-Serve-App (MAF): Lookup mit Bildspalte, Daten aus TLOAMSOFTWARE
+  plus IMGLIB über OSLC. Zusätzlich das Bild der gewählten Software unter dem Feld.
 - Absenden erzeugt einen SR mit allen Spezifikationen, Workflow wie bisher.
 
 **Umbau:** Dialog CXSWAntrag05 auf unterstützte Elemente kürzen (eigenen Lookup `cxswcatlookup4`,
@@ -71,7 +74,6 @@ gegen den JS-Fehler `reading 'label'` testen.
 
 **Abnahme:** Testfälle 1 bis 3 aus dem Soll-Ablauf, plus „Seite lädt ohne Fehler“.
 
-**Offen:** Reicht Bild nach Auswahl (Stufe 1) oder müssen die Bilder im Lookup selbst erscheinen?
 Der Link „Antrag Anforderungsmanagement“ (CXLAUNCH_ANFNEU) wird wie bei CXJUMP zu einem Link.
 
 ## CXLICOFF – Jährliche Lizenzprüfung
@@ -84,10 +86,12 @@ Der Link „Antrag Anforderungsmanagement“ (CXLAUNCH_ANFNEU) wird wie bei CXJU
   den Schaltern **Ja** und **Nein** (Checkbox je Zeile, editierbar).
 - **Exklusivität** Ja/Nein serverseitig über die vorhandenen Attribut-Launch-Points von CXLICOFFBUTTONCHECK
   (die Launch Points fehlen heute im System und werden angelegt).
-- **Massenaktion** ohne Button: Spezifikation „Alle offenen Zeilen setzen auf“ (Ja/Nein) mit Attribut-Launch-Point,
-  der die Zeilen der Tabelle setzt. Markierung einzelner Zeilen für die Massenaktion entfällt in Stufe 1.
-- **„Save and Refresh“ entfällt.** Das Verschieben zwischen den Tabellen passiert beim Absenden;
-  wer zwischenspeichern will, nutzt den Warenkorb bzw. Entwurf von Self Serve (prüfen).
+- **Massenaktion mit Zeilenauswahl (entschieden 2026-11-30):** Zeilen markieren und „Mark as Yes“/„Mark as No“
+  muss erhalten bleiben; ein Ersatz über ein Feld ist nicht akzeptiert. Umsetzung voraussichtlich als Anpassung
+  der Self-Serve-App (MAF): Tabelle mit Mehrfachauswahl und zwei Buttons, die ein Automation Script
+  (REST-Fassade, Basis `CXLICOFFAPI`) mit den markierten Zeilen aufrufen.
+- **„Save and Refresh“** bleibt vorerst Teil des Zielbilds (gleicher Weg: Button in MAF, Script verschiebt Nein-Zeilen
+  und speichert). Ob Self Serve einen Entwurf zwischenspeichert, wird geprüft.
 - Absenden: AddToCart **CXLICOFFSRCHANGES** schreibt die Änderungsliste in die Langbeschreibung und
   aktualisiert CXLICDATA, SR in Status APPR. Langbeschreibung > 255 Zeichen muss funktionieren (DT454189).
 - Hunderte Zeilen müssen bedienbar bleiben (Tabelle mit Paging und Filter).
@@ -95,8 +99,7 @@ Der Link „Antrag Anforderungsmanagement“ (CXLAUNCH_ANFNEU) wird wie bei CXJU
 **Abnahme:** Testfälle 1 bis 5 aus dem Soll-Ablauf. Testdaten: `claudeai` hat heute keine Einträge in CXLICDATA,
 also entweder Demo-Einträge für die Person von `claudeai` anlegen oder als WILSON testen.
 
-**Offen:** Ist die Massenaktion über ein Feld akzeptabel, oder braucht es echte Zeilenauswahl
-(dann MAF-Anpassung)? Wird die Delegation (dritte Tabelle CXLICOFF_DELE) im Demo gebraucht?
+**Offen:** Wird die Delegation (dritte Tabelle CXLICOFF_DELE) im Demo gebraucht?
 
 ## CXFEA – Erstattungen und Auslagen
 
@@ -115,7 +118,7 @@ also entweder Demo-Einträge für die Person von `claudeai` anlegen oder als WIL
 
 **Abnahme:** Testfälle 1 bis 5 aus dem Soll-Ablauf, zusätzlich „Summe aktualisiert sich nach Änderung einer Position“.
 
-**Offen:** Ist automatische Berechnung statt Button in Ordnung? Kommen in Self Serve hochgeladene Anhänge
+**Entschieden (2026-11-30):** automatische Berechnung statt Button. **Offen:** Kommen in Self Serve hochgeladene Anhänge
 schon vor dem AddToCart am SR an (sonst schlägt die Anhang-Prüfung immer fehl)?
 
 ## Reihenfolge und erster Schritt je Angebot
@@ -125,9 +128,11 @@ schon vor dem AddToCart am SR an (sonst schlägt die Anhang-Prüfung immer fehl)
 3. **CXLICOFF:** Launch Points anlegen, Testdaten, Prepopulation in Self Serve prüfen, dann Tabellen und Massenaktion.
 4. **CXFEA:** Labels, Tabelle, automatische Summe, Pflichtprüfungen.
 
-## Entscheidungen von Andreas nötig
-1. CXJUMP: Feld für die Ziel-App am Angebot.
-2. CXSWANTRAG: Bild nach Auswahl genügt, oder Bilder im Lookup?
-3. CXLICOFF: Massenaktion über ein Feld statt Zeilenauswahl, „Save and Refresh“ entfällt.
-4. CXFEA: Summe automatisch statt Button.
-5. Rechte für `claudeai` auf MAF-Konfiguration, falls eine Self-Serve-Anpassung nötig wird.
+## Entscheidungen von Andreas (2026-11-30)
+1. CXJUMP: Ziel-App als neues Assetattribute (im Ursprungssystem Extrafeld an PMSCOFFERING).
+2. CXSWANTRAG: Bilder müssen im Lookup erscheinen.
+3. CXLICOFF: Massenaktion über ein Feld abgelehnt, Zeilenauswahl mit Buttons bleibt.
+4. CXFEA: Summe automatisch statt Button, einverstanden.
+
+Folge: CXSWANTRAG und CXLICOFF brauchen eine Anpassung der Self-Serve-App (MAF). Dafür braucht `claudeai`
+Zugriff auf die MAF-Konfiguration (heute 403 auf `graphite/MAFCONFIG`).
