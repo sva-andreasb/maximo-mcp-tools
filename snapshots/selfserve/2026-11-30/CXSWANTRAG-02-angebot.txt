@@ -12,7 +12,7 @@ CXSWANTRAG
 
 Last Updated:
 
-11/16/26 2:49:24 pm
+11/16/26 3:49:24 pm
 
 Add to Favorites
 Remove from Favorites
@@ -20,23 +20,41 @@ Offering Details
 Bereits zugeordnete Lizenzen
 Reviews (0)
 
+Beantragt von
+
+Beantragt für
+.
+
+Softwareauswahl
+
+Softwarekatalog IT
+.
+
+Hinweis: Zur Auswahl der Software rechts auf die Lupe klicken.
+
+Details / Begründung
+
+0/32000
+Details / Begründung
+
+Hinweis: Die Angabe einer Software ist stets erforderlich. Sollte die gewünschte Software nicht im Katalog enthalten sein, beantragen Sie diese bitte mit dem Antrag unter dem nachfolgenden Link. Es erfolgt dann eine Prüfung durch das Anforderungsmanagement, ob das Produkt in den Softwarekatalog der BaFin aufgenommen werden soll.
+
+Gültig ab
+
+Gültig bis
+
+Lokale Installation
+
+Lokale Installation auf folgendem System
+
 Add Building
 
-Results: 1
+Results: 0
 
 0 items selected
 
 Clear selections
-Select row
-		
-Items per page:
-10
-20
-50
-1–1 of 1 items
-Page of 1 pages
-1
-of 1 pages
+No data
 
 Add Attachment
 

@@ -42,3 +42,26 @@ Sonderbehandlung gibt es nur für IBM-Dialoge `IEMSWD_MULTI_ASSET` und `IEMSWD_M
 - **CXSWANTRAG**: Bilder im Lookup brauchen eine MAF-Anpassung; der Rest (Specs, Domain-Lookup) geht mit dem Dialog.
 - **CXFEA**: automatische Summe über Attribut-Launch-Points funktioniert, weil jede Änderung an den Server geht.
 - `helpgrid` (Hinweistexte) wird ignoriert: durch `statictext` ersetzen.
+
+## `<section label>` im ersten Reiter (belegt 2026-11-30, CXSWANTRAG)
+Self Serve bricht mit `Cannot read properties of undefined (reading 'label')` ab, wenn der **erste Reiter** mehrere
+`<section label="...">` enthält. Im Bundle sammelt `translateWidgetIntoField` Sections ohne Reiterzuordnung
+(`tabindex === -1`) in `customTableSeciton`. `getSpecification` liest dann
+`offeringAttributesMetadata.fields[<dieses Array>].label`. Dafür gibt es keinen Eintrag, das Ergebnis ist `undefined`.
+
+| Test (Browser, Antwort von `CDUIOFF` verändert) | Ergebnis |
+|---|---|
+| Original, 3 Labels im ersten Reiter | Fehler |
+| alle Labels entfernt | kein Fehler |
+| nur das erste Label behalten | kein Fehler |
+| Dialog `CXSWAntrag05SS` | kein Fehler, im System bestätigt |
+
+Nicht getestet: genau zwei Labels. Die Analyzer-Regel `SECTION_LABEL_FIRST_TAB` (CXSSOFFERLIB 1.0.4) meldet ab zwei.
+Abhilfe: Label entfernen und ein fettes `statictext` davorsetzen (Dialog-Kopie, siehe `tools/build-cxswantrag-dialog.py`).
+
+Zweiter Befund: Ein `statictext` mit `paramvalue` aus `MAXPROPVALUE` (Datenquelle ohne Beziehung) schickt Self Serve als
+`null.propvalue` an `CDUIDRAFTCR`. Antwort `BMXAA4187E … relationship NULL does not exist for business object SR`.
+Solche Sections entfernen.
+
+Im aktuellen PMSCOFFER-Export melden `BuildingAccess`, `IEMSWD_MULTI_ASSET` und `IEMSWD_MULTI_SW` zwei Labels im ersten
+Reiter (IBM-Dialoge, hier nicht verwendet; die Regel ist für sie nicht geprüft).

@@ -1,15 +1,77 @@
 # CXSWANTRAG
 
-Status: Analyse vorhanden (siehe snapshots/2026-11-30_cxssofferanalyze.md), Material von Andreas ausstehend.
+Zielbild: siehe [docs/zielbilder.md](../../docs/zielbilder.md#cxswantrag--software-antrag).
 
-## Ablauf im Self-Service-Center (9.0/9.1)
-_TODO: Beschreibung / Video-Notizen_
+## Befund 2026-11-30: Ursache des JS-Fehlers `reading 'label'`
+Self Serve bricht beim Rendern ab (`Cannot read properties of undefined (reading 'label')`, Reiter nicht klickbar),
+wenn im **ersten Reiter** des Dialogs `<section label="...">` vorkommen.
 
-## Implementierter Code
-_TODO: Scripts, Presentation-XML, Launch Points_
+- Im Bundle (`index-*.js`, Klasse `LGr`) legt `translateWidgetIntoField` für jede Section ohne Reiterzuordnung
+  (`tabindex === -1`) den Namen `PMSCC.<id>` in `customTableSeciton`. `getSpecification` liest danach
+  `offeringAttributesMetadata.fields[<name>].label`. Für diese Sections gibt es dort keinen Eintrag, also `undefined`.
+- Das Original `CXSWAntrag05` hat im ersten Reiter drei beschriftete Sections: „Softwareauswahl“, „Details / Begründung“
+  und eine Section mit Label `&nbsp;`.
+- **Belegt per Browser-Experiment ohne Systemänderung** (`tests/selfserve/diag-label-hypothese.js`, die Antwort von
+  `CDUIOFF` wird im Browser verändert):
 
-## Zielbild in Self Serve (9.2)
-Siehe [docs/zielbilder.md](../../docs/zielbilder.md#cxswantrag) (Entwurf 2026-11-30).
+  | Modus | Ergebnis |
+  |---|---|
+  | `orig` | Fehler `reading 'label'` |
+  | `nolabel` (alle Section-Labels im ersten Reiter weg) | kein Fehler, Spezifikationen sichtbar |
+  | `onelabel` (nur das erste Label behalten) | kein Fehler |
+  | `file` (neuer Dialog `CXSWAntrag05SS`) | kein Fehler, Entwurf wird angelegt |
 
-## Migrationsstand
-_TODO_
+- Die Annahme „`helpgrid` oder `CXLAUNCH_ANFNEU` blockiert die Seite“ stimmte nicht. Beide werden ignoriert und
+  verursachen den Fehler nicht.
+
+## Zweiter Befund: Webclient-Deeplink im Kopfbereich
+Die Section „Link zum Angebot“ (statictext mit Parametern aus `MAXPROPVALUE`, Datenquelle ohne Beziehung) schickt Self Serve
+als `spi:statictexts` mit `null.propvalue` an `CDUIDRAFTCR`. Antwort: `BMXAA4187E - The relationship NULL does not exist
+for business object SR`, Schritt `ADD-SR-TO-CART`. Der erste Reiter bleibt dann leer. Im neuen Dialog entfernt.
+
+## Neuer Dialog `CXSWAntrag05SS`
+Erzeugt aus dem Original mit `python3 tools/build-cxswantrag-dialog.py` (Original bleibt unverändert):
+1. Section-Labels im ersten Reiter werden zu `statictext` mit Fettschrift.
+2. `helpgrid` wird zu `statictext`.
+3. Hyperlink `CXLAUNCH_ANFNEU` entfällt (Ziel unbekannt, siehe „Offen“).
+4. HTML im Label der Software-Auswahl entfernt.
+5. Section „Link zum Angebot“ samt Datenquelle `MAXPROPVALUE` entfernt.
+6. IDs mit Präfix `ss`, damit nichts mit dem Original kollidiert.
+
+Dateien:
+- `offers/CXSWANTRAG/dialog-CXSWAntrag05SS.xml`
+- `apps/PMSCOFFER/PMSCOFFER-2026-11-30-mit-CXJumpSS-und-CXSWAntrag05SS.xml` (Importdatei)
+- `apps/PMSCOFFER/PMSCOFFER-2026-11-30-vor-CXSWAntrag05SS.xml` (Sicherung vor dem Import, Rücksetzen)
+- `apps/PMSCOFFER/PMSCOFFER-2026-11-30-nach-import-check.xml` (Re-Export nach dem Import)
+
+## Stand 2026-11-30: im System
+- Import per Application Designer (`tools/appdesigner/import.js`). Kontrolle per Re-Export: `CXSWAntrag05SS` und `CXJumpSS`
+  sind in PMSCOFFER vorhanden, 32 Dialoge.
+- `CXSWANTRAG` (itemid 489) zeigt per REST-PATCH auf `CXSWAntrag05SS`
+  (`POST /maximo/oslc/os/CDUIOFF/_Q1hTV0FOVFJBRy9TRVQx`, Header `x-method-override: PATCH`, `patchtype: MERGE`,
+  Body `{"presentationxml":"CXSWAntrag05SS"}`, Antwort 204).
+- **Rücksetzen:** gleicher Aufruf mit `{"presentationxml":"CXSWAntrag05"}`. Das Original-Dialog bleibt in PMSCOFFER erhalten.
+- Smoke-Test als `claudeai` (`OFFERS=CXSWANTRAG node tests/selfserve/selfserve-smoke.js`): Seite lädt ohne `pageerror`,
+  sichtbar sind Beantragt von/für, Softwareauswahl, Details / Begründung, Gültig ab/bis, Lokale Installation, Tabelle
+  „Add Building“, Anhänge und die Reiter „Bereits zugeordnete Lizenzen“ und „Reviews“. Es wurde nichts abgeschickt.
+  Screenshot: `snapshots/selfserve/2026-11-30/CXSWANTRAG-02-angebot.png`.
+- Analyzer `CXSSOFFERLIB` 1.0.4 bewertet CXSWANTRAG mit `worksInSelfServe=true`.
+- Hinweis zur Schwelle: Getestet sind 3 Labels im ersten Reiter (Fehler) und 1 Label (kein Fehler). Zwei Labels sind nicht
+  getestet. Die Analyzer-Regel `SECTION_LABEL_FIRST_TAB` meldet ab 2.
+
+## Offen
+- **Ziel von `CXLAUNCH_ANFNEU`:** Es gibt kein Script dieses Namens (`CXAISCRIPTADMIN list` mit Filter `ANF` und `CXLAUNCH`).
+  Die Beschreibung nennt es nicht. Wohin der Link „Antrag Anforderungsmanagement“ führen soll, muss der Fachbereich sagen.
+- **Software-Lookup** `CXSWCATLOOKUP4` auf `TABLEVALUE1`: im Screenshot erscheint das Feld, ob der Lookup in Self Serve
+  die Software mit Bild liefert, ist noch nicht getestet. Bilder brauchen vermutlich eine MAF-Anpassung (403 auf `MAFCONFIG`).
+- Felder `Gültig ab/bis` zeigen das Datumsformat `M/D/YY`, das Original hat `DATELOOKUP`. Prüfen, ob die Eingabe ankommt.
+- „Lokale Installation auf folgendem System“ ist als Pflicht markiert, obwohl es nur bei „Lokale Installation“ gebraucht wird.
+  Prüfen, ob das schon im Original so war.
+- Die Tabelle „Add Building“ wird angezeigt, ist aber leer (kein Ziel erkennbar). Fachbereich fragen, ob sie gebraucht wird.
+- Submit erzeugt einen SR. Im Test nie abgeschickt.
+- Der Test lief als `claudeai`. Mit `bob` meldet Self Serve weiter `CTGRC2508E` (Ursache offen, siehe unten).
+
+## Offene Sonderfrage: `bob` und `CTGRC2508E`
+`CDUIDRAFTCR` lehnt `bob` ab, `claudeai` nicht. Beide haben gleiche Gruppen und `DEFSITE=BEDFORD`, `CXAIWHOAMI` zeigt für
+`bob` `getInsertSite=BEDFORD`. Die Prüfung liegt in `com.ibm.ism.serviceportal.catalog.CDUICatalogRequestSet.createCR`
+und ist von außen nicht lesbar. Arbeitsstand: mit `claudeai` testen, den Administrator fragen.

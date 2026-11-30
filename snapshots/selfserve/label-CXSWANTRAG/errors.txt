@@ -1,0 +1,2 @@
+TypeError: Cannot read properties of undefined (reading 'label')
+    at https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/selfserve/assets/index-CTnC2YaR.js:1111:360554

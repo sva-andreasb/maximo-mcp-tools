@@ -23,7 +23,7 @@ from psdi.server import MXServer
 from psdi.mbo import MboConstants, SqlFormat
 from psdi.util.logging import MXLoggerFactory
 
-LIB_VERSION = "1.0.1"
+LIB_VERSION = "1.0.4"
 
 # -----------------------------------------------------------------------------
 # Konfiguration
@@ -52,14 +52,25 @@ CFG = {
     "defaultMaxResults":    50,
 }
 
-# Steuerelemente, die in Angebotsdialogen der Self-Serve-App erfahrungsgemaess
-# gerendert werden (Heuristik - IBM dokumentiert keine abschliessende Liste).
+# Steuerelemente, die Self Serve in Angebotsdialogen verarbeitet. Quelle: Analyse des Self-Serve-Bundles
+# (translateWidgetIntoField), siehe docs/self-serve-dialog-parser.md. Nicht enthalten (werden ignoriert):
+# pushbutton, helpgrid und alles andere ("Unknown element type").
 SS_KNOWN_TAGS = set([
-    "dialog", "section", "sectionrow", "sectioncol", "textbox", "multilinetextbox",
-    "scmultilinetextbox", "checkbox", "combobox", "statictext", "buttongroup",
-    "pushbutton", "table", "tablebody", "tablecol", "defaultvalue",
+    # Struktur / Datenquellen
+    "dialog", "section", "sectionrow", "sectioncol", "tab", "tabgroup", "buttongroup",
+    "datasrc", "paramvalues", "paramvalue", "defaultvalue",
+    # Felder
+    "textbox", "sctextbox", "multiparttextbox", "multilinetextbox", "scmultilinetextbox",
+    "checkbox", "sccheckbox", "combobox", "sccombobox", "richtexteditor", "richtextviewer",
+    # Anzeige und eingebaute Aktionen
+    "statictext", "srmpushbutton", "recordimage", "image", "hyperlink", "attachments", "blankline",
+    # Tabellen
+    "table", "tablebody", "tablecol",
 ])
-SS_OK_EVENTS = set(["dialogok", "dialogcancel", "dialogclose", "addrow", "toggledeleterow"])
+# addtofav/deletefav/rateoffering/pmscsh_viewattachments sind eingebaute Aktionen (Self Serve zeigt die Buttons,
+# siehe docs/self-serve-dialog-parser.md und Screenshot CXJUMP).
+SS_OK_EVENTS = set(["dialogok", "dialogcancel", "dialogclose", "addrow", "toggledeleterow",
+                    "addtofav", "deletefav", "rateoffering", "pmscsh_viewattachments"])
 
 # Muster in Skripten, die nur in der klassischen UI (SSC / Webclient) funktionieren
 CLASSIC_UI_PATTERNS = [
@@ -70,7 +81,8 @@ CLASSIC_UI_PATTERNS = [
     (r"sendEvent\(|\.showMessageBox\(", "UI-Events/MessageBoxen der klassischen UI"),
 ]
 
-FIXABLE = ["HIDDEN_MANDATORY", "PRESENTATION_DEFAULT"]
+# PRESENTATION_DEFAULT ist bewusst nicht mehr dabei: Es verwirft den Custom-Dialog und ist keine Migration.
+FIXABLE = ["HIDDEN_MANDATORY"]
 
 # -----------------------------------------------------------------------------
 # JSON ohne Python-Standardbibliothek (Maximo-Jython hat kein json-Modul)
@@ -390,14 +402,34 @@ def _dialogs(ui, ctx):
     return d
 
 
+def _inFirstTab(n):
+    # True, wenn n unterhalb des ERSTEN <tab> einer <tabgroup> liegt (Belegt: Self-Serve-Bundle, siehe docs/self-serve-dialog-parser.md).
+    p = n.getParentNode()
+    while p is not None and p.getNodeType() == 1:
+        if p.getTagName().lower() == "tab":
+            tg = p.getParentNode()
+            if tg is None or tg.getNodeType() != 1:
+                return False
+            kids = tg.getChildNodes()
+            for j in range(kids.getLength()):
+                k = kids.item(j)
+                if k.getNodeType() == 1 and k.getTagName().lower() == "tab":
+                    return k.isSameNode(p)
+            return False
+        p = p.getParentNode()
+    return False
+
+
 def _scanDialog(el):
     out = []
     unknown = set()
     bound = 0
+    labeled = []
+    # Beans stehen auf jedem Angebotsdialog (auch IBM-Standard) und stoeren Self Serve nicht -> nur INFO.
     if el.getAttribute("beanclass"):
-        out.append(("ERROR", "DIALOG_BEANCLASS",
-                    "Dialog nutzt die Java-Bean '%s'. Self Serve (MAF) fuehrt keine Webclient-Beans aus." % el.getAttribute("beanclass"),
-                    "PRESENTATION_DEFAULT", {"beanclass": el.getAttribute("beanclass")}))
+        out.append(("INFO", "DIALOG_BEANCLASS",
+                    "Dialog nutzt die Java-Bean '%s'. Self Serve ignoriert sie, kein Fehler." % el.getAttribute("beanclass"),
+                    None, {"beanclass": el.getAttribute("beanclass")}))
     nodes = el.getElementsByTagName("*")
     for i in range(nodes.getLength()):
         n = nodes.item(i)
@@ -405,9 +437,11 @@ def _scanDialog(el):
         if tag not in SS_KNOWN_TAGS:
             unknown.add(tag)
         if n.getAttribute("beanclass"):
-            out.append(("ERROR", "CONTROL_BEANCLASS",
-                        "Steuerelement '%s' (%s) nutzt beanclass '%s'." % (n.getAttribute("id"), tag, n.getAttribute("beanclass")),
-                        "PRESENTATION_DEFAULT", {"control": n.getAttribute("id")}))
+            out.append(("INFO", "CONTROL_BEANCLASS",
+                        "Steuerelement '%s' (%s) nutzt beanclass '%s'. Self Serve ignoriert sie, kein Fehler." % (n.getAttribute("id"), tag, n.getAttribute("beanclass")),
+                        None, {"control": n.getAttribute("id")}))
+        if tag == "section" and n.getAttribute("label") and _inFirstTab(n):
+            labeled.append(n.getAttribute("id"))
         ev = n.getAttribute("mxevent")
         if ev and ev.lower() not in SS_OK_EVENTS:
             out.append(("WARNING", "CUSTOM_EVENT",
@@ -420,6 +454,13 @@ def _scanDialog(el):
                 out.append(("INFO", "LONGDESC_BINDING",
                             "Feld '%s' ist an %s gebunden (in aelteren Staenden auf 255 Zeichen gekuerzt, APAR DT454189)." % (n.getAttribute("id"), da),
                             None, {"control": n.getAttribute("id")}))
+    # Self Serve liest offeringAttributesMetadata.fields[<Array der Sections ohne Reiterzuordnung>].label.
+    # Belegt per Browser-Test (docs/self-serve-dialog-parser.md): 3 Labels im ersten Reiter -> Fehler, 1 Label -> kein Fehler.
+    # Die Schwelle ">1" ist daraus vorsichtig abgeleitet; 2 Labels wurden nicht getestet.
+    if len(labeled) > 1:
+        out.append(("ERROR", "SECTION_LABEL_FIRST_TAB",
+                    "Der erste Reiter hat %d Sections mit label (%s). Self Serve bricht damit mit \"Cannot read properties of undefined (reading 'label')\" ab. Labels entfernen und je ein statictext verwenden (Dialog-Kopie)." % (len(labeled), ", ".join(labeled)),
+                    None, {"sections": labeled}))
     if unknown:
         out.append(("WARNING", "UNSUPPORTED_CONTROLS",
                     "Steuerelemente, die Self Serve evtl. nicht rendert: %s" % ", ".join(sorted(unknown)),
@@ -646,7 +687,7 @@ def _analyzeOne(ui, ctx, env, off, withScripts):
         "presentation": pres,
         "attributes": specs,
         "findings": F,
-        "fixable": sorted(set([f["fix"] for f in F if f["fix"]])),
+        "fixable": sorted(set([f["fix"] for f in F if f["fix"] in FIXABLE])),
         "worksInSelfServe": not any([f["severity"] == "ERROR" for f in F]),
     }
 

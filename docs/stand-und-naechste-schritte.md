@@ -23,3 +23,15 @@
   Draft werden übersprungen, Angebots-Scripts und PRESENTATIONXML fehlen); Fix PRESENTATION_DEFAULT nicht
   ausführen; CXLICOFFAPI per MCP unbenutzbar (keine IN-Variablen), CXLICOFFBUTTONCHECK ohne Launch Points.
 - CXEXPENSES-Feld ist AMOUNT (Andreas): CXOFFFEA_CALCULATE/SUBMIT im System korrigiert, CXAISCRIPTADMIN 0.2 (Umlaute).
+
+## Update 2026-11-30 (abends): CXSWANTRAG läuft in Self Serve
+- Ursache des JS-Fehlers `reading 'label'`: mehrere `<section label>` im ersten Reiter (siehe `docs/self-serve-dialog-parser.md`).
+- Dialog `CXSWAntrag05SS` in PMSCOFFER importiert (Sicherung `apps/PMSCOFFER/PMSCOFFER-2026-11-30-vor-CXSWAntrag05SS.xml`),
+  `CXSWANTRAG` per REST-PATCH umgehängt. Smoke-Test als `claudeai`: Seite lädt, Felder sichtbar, nichts abgeschickt.
+- `CXSSOFFERLIB` 1.0.4 mit Regel `SECTION_LABEL_FIRST_TAB`. Test: `python3 tests/test_section_label_rule.py` (6 Tests,
+  bilden die Regel nach, da es kein lokales Jython gibt) und Lauf von `script_cxssofferanalyze` gegen das Livesystem.
+- Offen: Ziel von `CXLAUNCH_ANFNEU` (Fachbereich), Software-Lookup mit Bild (MAF), Datumsfelder, Pflichtmarker bei
+  „Lokale Installation auf folgendem System“, `bob` und `CTGRC2508E` (Administrator).
+- Nächste Angebote: CXLICOFF (Dialog `cxlicoff`) und CXFEA (Dialog `CXFEA`), siehe `docs/zielbilder.md`.
+- Tests: `tests/selfserve/` laufen gegen das Livesystem und legen bei jedem Lauf Entwurfs-SRs für `claudeai` an.
+

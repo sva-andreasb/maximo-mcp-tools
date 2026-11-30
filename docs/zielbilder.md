@@ -68,9 +68,9 @@ Self-Service-Center ist in 9.2 abgekündigt, eine Rückfallebene gibt es also ni
   plus IMGLIB über OSLC. Zusätzlich das Bild der gewählten Software unter dem Feld.
 - Absenden erzeugt einen SR mit allen Spezifikationen, Workflow wie bisher.
 
-**Umbau:** Dialog CXSWAntrag05 auf unterstützte Elemente kürzen (eigenen Lookup `cxswcatlookup4`,
-`multiparttextbox`, HTML-Labels und Button CXLAUNCH_ANFNEU prüfen und entfernen), Element für Element
-gegen den JS-Fehler `reading 'label'` testen.
+**Umbau (erledigt 2026-11-30):** Dialog `CXSWAntrag05SS` ersetzt `CXSWAntrag05`. Ursache des JS-Fehlers waren die
+Section-Labels im ersten Reiter, nicht `helpgrid` oder der Button (siehe `offers/CXSWANTRAG/README.md`). Offen sind
+Software-Lookup mit Bild, Datumsfelder und das Ziel von CXLAUNCH_ANFNEU.
 
 **Abnahme:** Testfälle 1 bis 3 aus dem Soll-Ablauf, plus „Seite lädt ohne Fehler“.
 

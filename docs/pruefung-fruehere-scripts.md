@@ -101,3 +101,15 @@ Identisch bis auf Log-Zeilen, außer:
   Exklusivität YES/NO selbst sicherstellen, Anbindung an die Self-Serve-SR klären.
 - Für die eigentliche Frage "läuft das Angebot in Self Serve?" einen Playwright-Test gegen die echte
   Self-Serve-Oberfläche bauen; die statische Analyse allein reicht nicht.
+
+## Update 2026-11-30: CXSSOFFERLIB 1.0.2 (Punkt 7 und 8 behoben)
+
+- `DIALOG_BEANCLASS` / `CONTROL_BEANCLASS` jetzt nur noch INFO (Beans stehen auf jedem Angebotsdialog und stören Self Serve nicht).
+- `addtofav`, `deletefav`, `rateoffering`, `pmscsh_viewattachments` in `SS_OK_EVENTS` (eingebaute Aktionen, im Self-Serve-Screenshot sichtbar).
+- `PRESENTATION_DEFAULT` aus `FIXABLE` entfernt: der Fixer bietet es nicht mehr an, `fixes=PRESENTATION_DEFAULT` meldet `unknownFixes`.
+- Im System gespeichert (per `CXAISCRIPTADMIN`, erst Dry-Run, dann scharf). Ergebnis: CXJUMP `worksInSelfServe=true`, `broken=0`.
+- Version 1.0.3: `SS_KNOWN_TAGS` an `self-serve-dialog-parser.md` angeglichen (u. a. `tab`, `hyperlink`, `richtextviewer`,
+  `srmpushbutton`, `recordimage`, `blankline`). `pushbutton` und `helpgrid` bleiben unbekannt, weil Self Serve sie ignoriert.
+  CXJUMP: keine WARNING mehr, nur noch INFO. CXSWANTRAG: `worksInSelfServe=true`, WARNINGs für `CXLAUNCH_ANFNEU`,
+  `shippingInfo` (Event-Zuordnung offen) sowie `helpgrid` und `tabledetails`.
+- Offen: Punkte 1-5 (Status-Filter, Angebots-Scripts, Event-Zuordnung, Dialog-ID, Katalogprüfung).

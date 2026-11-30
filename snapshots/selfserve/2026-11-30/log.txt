@@ -1,34 +1,21 @@
-console: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'unsafe-inline' 'unsafe-eval' 'nonce-oC2G4EJ0aBclqx2BogyXkQ==''. Note that 'unsafe-inline' is ignored if either a hash or nonce value is present in the source list. The action has been blocked.
+console: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'unsafe-inline' 'unsafe-eval' 'nonce-LEYrgli78/4Z0f4zQbx+Aw==''. Note that 'unsafe-inline' is ignored if either a hash or nonce value is present in the source list. The action has been blocked.
 404 https://auth.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/login/internal/messages/welcome
 console: Failed to load resource: the server responded with a status of 404 (Not Found)
 404 https://auth.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/login/internal/selfreg/config
 console: Failed to load resource: the server responded with a status of 404 (Not Found)
 404 https://auth.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/login/internal/customization
 console: Failed to load resource: the server responded with a status of 404 (Not Found)
-403 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/forcelogout/global
-console: Failed to load resource: the server responded with a status of 403 (FORBIDDEN)
-403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
-console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
-console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-404 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/alerts/users/claudeai/types/forcelogout
-console: Failed to load resource: the server responded with a status of 404 (NOT FOUND)
---- CXJUMP
+failed: https://auth.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/login/internal/messages/welcome
+failed: https://auth.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/login/internal/selfreg/config
+failed: https://auth.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/login/internal/customization
 403 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/forcelogout/global
 console: Failed to load resource: the server responded with a status of 403 (FORBIDDEN)
 403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+failed: https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-404 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/alerts/users/claudeai/types/forcelogout
-console: Failed to load resource: the server responded with a status of 404 (NOT FOUND)
---- CXLICOFF
-403 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/forcelogout/global
-console: Failed to load resource: the server responded with a status of 403 (FORBIDDEN)
-403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
-console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
-console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+failed: https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 404 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/alerts/users/claudeai/types/forcelogout
 console: Failed to load resource: the server responded with a status of 404 (NOT FOUND)
 --- CXSWANTRAG
@@ -36,19 +23,9 @@ console: Failed to load resource: the server responded with a status of 404 (NOT
 console: Failed to load resource: the server responded with a status of 403 (FORBIDDEN)
 403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+failed: https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-404 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/alerts/users/claudeai/types/forcelogout
-console: Failed to load resource: the server responded with a status of 404 (NOT FOUND)
-404 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/alerts/users/claudeai/types/forcelogout
-console: Failed to load resource: the server responded with a status of 404 (NOT FOUND)
-FEHLER CXSWANTRAG: locator.click: Timeout 30000ms exceeded.
---- CXFEA
-403 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/forcelogout/global
-console: Failed to load resource: the server responded with a status of 403 (FORBIDDEN)
-403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
-console: Failed to load resource: the server responded with a status of 403 (Forbidden)
-403 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAFCONFIG/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
-console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+failed: https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/graphite/MAXDEMO-APP/build.json?lean=1&relativeuri=1&internalvalues=1&checkesig=1
 404 https://api.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/alerts/users/claudeai/types/forcelogout
 console: Failed to load resource: the server responded with a status of 404 (NOT FOUND)

@@ -78,6 +78,8 @@ async function login(page) {
   page.on('console', m => { if (m.type() === 'error') log.push('console: ' + m.text().slice(0, 300)); });
   page.on('response', r => { if (r.status() >= 400) log.push(r.status() + ' ' + r.url().slice(0, 300)); });
   page.on('requestfailed', r => log.push('failed: ' + r.url().slice(0, 300)));
+  // Unbehandelte JS-Fehler der Seite (z. B. "Cannot read properties of undefined") samt Stacktrace.
+  page.on('pageerror', e => log.push('pageerror: ' + e.message + '\n' + String(e.stack || '').split('\n').slice(0, 6).join('\n')));
   const summary = {};
   try {
     await login(page);
