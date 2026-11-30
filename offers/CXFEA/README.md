@@ -9,7 +9,7 @@ _TODO: Beschreibung / Video-Notizen_
 _TODO: Scripts, Presentation-XML, Launch Points_
 
 ## Zielbild in Self Serve (9.2)
-_TODO_
+Siehe [docs/zielbilder.md](../../docs/zielbilder.md#cxfea) (Entwurf 2026-11-30).
 
 ## Migrationsstand
 _TODO_
