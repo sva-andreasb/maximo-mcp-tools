@@ -22,4 +22,4 @@
 - Befunde in `docs/pruefung-fruehere-scripts.md`: Analyse lauffähig, aber lückenhaft (Scripts mit Status
   Draft werden übersprungen, Angebots-Scripts und PRESENTATIONXML fehlen); Fix PRESENTATION_DEFAULT nicht
   ausführen; CXLICOFFAPI per MCP unbenutzbar (keine IN-Variablen), CXLICOFFBUTTONCHECK ohne Launch Points.
-- Offen: CXEXPENSES-Feld COUNT oder AMOUNT im 9.2-System?
+- CXEXPENSES-Feld ist AMOUNT (Andreas): CXOFFFEA_CALCULATE/SUBMIT im System korrigiert, CXAISCRIPTADMIN 0.2 (Umlaute).

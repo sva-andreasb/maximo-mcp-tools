@@ -77,7 +77,7 @@ if rc == 1:
     detailSet = sr.getMboSet("CXEXPENSES")
     detailMbo = detailSet.moveFirst()
     while detailMbo:
-        table += u"<tr><td>{}</td><td>{}</td><td style=\"text-align: right;\">{} €</td><td style=\"text-align: right;\">{} €</td></tr>".format(detailMbo.getString("DESCRIPTION"),detailMbo.getInt("COUNT"),gFormat.format(detailMbo.getDouble("PRICE")),gFormat.format(detailMbo.getInt("COUNT")*detailMbo.getDouble("PRICE")))
+        table += u"<tr><td>{}</td><td>{}</td><td style=\"text-align: right;\">{} €</td><td style=\"text-align: right;\">{} €</td></tr>".format(detailMbo.getString("DESCRIPTION"),detailMbo.getInt("AMOUNT"),gFormat.format(detailMbo.getDouble("PRICE")),gFormat.format(detailMbo.getInt("AMOUNT")*detailMbo.getDouble("PRICE")))
         detailMbo = detailSet.moveNext()
     table += u"</tbody></table>"
     text.append(table)

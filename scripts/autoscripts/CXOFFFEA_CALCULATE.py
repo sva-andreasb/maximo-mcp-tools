@@ -18,7 +18,7 @@ sum = 0
 calc = calcSet.moveFirst()
 while calc:
     if not calc.toBeDeleted():
-        sum = sum + (calc.getInt("COUNT") * calc.getDouble("PRICE"))
+        sum = sum + (calc.getInt("AMOUNT") * calc.getDouble("PRICE"))
     calc = calcSet.moveNext()
 offeringAttributes.setNewValue("CXFEA_GESAMTBRUTTO",numFormat.format(sum))
 

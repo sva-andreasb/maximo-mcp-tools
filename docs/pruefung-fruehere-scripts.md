@@ -87,8 +87,11 @@ Identisch bis auf Log-Zeilen, außer:
 
 - `CXOFFFEA_CALCULATE` und `CXOFFFEA_SUBMIT` nutzen im System das Feld `COUNT`; das Migration-Manager-Paket
   (`DDMETADATA_1`) definiert in CXEXPENSES aber `AMOUNT`. Das Word-Dokument nutzt `COUNT`.
-  **Offen:** Welches Feld hat CXEXPENSES im 9.2-System? Bei `AMOUNT` rechnen beide Scripts falsch bzw.
-  brechen ab.
+  Andreas hat bestätigt: das Feld heißt `AMOUNT`. **Behoben am 2026-11-30**: beide Scripts im System auf
+  `AMOUNT` umgestellt (per CXAISCRIPTADMIN gespeichert und per Re-Export geprüft; Zeilenenden jetzt LF).
+- Dafür musste zuerst `CXAISCRIPTADMIN` korrigiert werden (Version 0.2): `str()` auf Parametern brach bei
+  Umlauten im Quelltext mit `'ascii' codec can't encode character` ab, jetzt `unicode()`.
+  Außerdem fehlt im System die IN-Variable `active`, `setactive` setzt deshalb immer auf aktiv.
 
 ## Empfehlung
 
