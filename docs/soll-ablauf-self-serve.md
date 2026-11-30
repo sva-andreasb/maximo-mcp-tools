@@ -61,7 +61,5 @@ Automatisiert mit `tests/selfserve/selfserve-smoke.js` (Playwright, Node). Benö
 `SELFSERVE_URL`, `MAXIMO_SS_USER`, `MAXIMO_SS_PASSWORD` als Umgebungsvariablen.
 Ergebnis: Screenshots je Angebot unter `snapshots/selfserve/<datum>/`, Befund in diesem Dokument.
 
-**Blocker 2026-11-30:** Aus der Cloud-Sitzung liefert jede Anfrage an den Host HTTP 502
-`injection failed` vom Proxy, auch die Login-Seite ohne eigenen Header. Damit sind weder REST
-noch Browser-Tests möglich, bis das Network Secret korrigiert oder entfernt ist. In beiden
-Umgebungen (*Default*, *maximo-mcp-tools*) ist laut Umgebungs-API kein Network Secret hinterlegt.
+**Erster Lauf 2026-11-30:** Blocker behoben (Hosts home/auth/api freigegeben, Standard-Standort BEDFORD
+für `claudeai`). Befund in `docs/smoke-test-self-serve-2026-11-30.md`.

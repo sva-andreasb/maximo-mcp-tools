@@ -1,0 +1,107 @@
+button[button] 
+button[button] 
+button[button] Close
+input[checkbox] 
+button[button] 
+button[button] Close
+button[button] 
+button[button] 
+button[button] 
+button[button] Next
+button[button] 
+button[button] Close
+button[button] 
+button[button] 
+button[button] Review your request
+div 
+button[button] Help
+div 
+button[button] Profile
+button[button] Close
+input[search] Search
+button[button] Clear search
+li 
+li 
+li 
+input[checkbox] 
+li 
+input[checkbox] 
+button[button] Expand
+li 
+input[checkbox] 
+button[button] Expand
+button[button] 
+button[button] 
+button[button] 
+div 
+input[text] 
+input[text] 
+input[text] 
+input[text] Rechnungsnummer
+input[text] M/D/YY
+input[text] M/D/YY
+button[button] Add attachment
+button[button] Cancel
+button[button] Submit
+input[number] Year
+span November 3, 2026
+span November 4, 2026
+span November 5, 2026
+span November 6, 2026
+span November 7, 2026
+span November 10, 2026
+span November 11, 2026
+span November 12, 2026
+span November 13, 2026
+span November 14, 2026
+span November 17, 2026
+span November 18, 2026
+span November 19, 2026
+span November 20, 2026
+span November 21, 2026
+span November 24, 2026
+span November 25, 2026
+span November 26, 2026
+span November 27, 2026
+span November 28, 2026
+span December 1, 2026
+span December 2, 2026
+span December 3, 2026
+span December 4, 2026
+span December 5, 2026
+span December 8, 2026
+span December 9, 2026
+span December 10, 2026
+span December 11, 2026
+span December 12, 2026
+input[number] Year
+span November 3, 2026
+span November 4, 2026
+span November 5, 2026
+span November 6, 2026
+span November 7, 2026
+span November 10, 2026
+span November 11, 2026
+span November 12, 2026
+span November 13, 2026
+span November 14, 2026
+span November 17, 2026
+span November 18, 2026
+span November 19, 2026
+span November 20, 2026
+span November 21, 2026
+span November 24, 2026
+span November 25, 2026
+span November 26, 2026
+span November 27, 2026
+span November 28, 2026
+span December 1, 2026
+span December 2, 2026
+span December 3, 2026
+span December 4, 2026
+span December 5, 2026
+span December 8, 2026
+span December 9, 2026
+span December 10, 2026
+span December 11, 2026
+span December 12, 2026
