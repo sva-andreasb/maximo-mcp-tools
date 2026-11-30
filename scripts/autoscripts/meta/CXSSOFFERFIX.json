@@ -1,0 +1,59 @@
+{
+  "aitool": false,
+  "description": "Repariert Self-Serve-Befunde eines Angebots. Erst dryrun=1, dann nach Zustimmung dryrun=0.",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "ERROR",
+  "script": "CXSSOFFERFIX",
+  "status": "Draft",
+  "variables": [
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "dryrun",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "fixes",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "itemsetid",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "offering",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "responseBody",
+      "vartype": "OUT"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "statuscycle",
+      "vartype": "IN"
+    }
+  ]
+}

@@ -14,3 +14,12 @@
    nach `scripts/autoscripts/` und committen.
 3. Die drei früheren Scripts gegen die Originale und echten Angebotsdaten prüfen, Befunde in `docs/`.
 4. Angebote der Reihe nach migrieren: CXJUMP, CXSWANTRAG, CXLICOFF, CXFEA (siehe `docs/architektur.md`).
+
+## Update 2026-11-30, Prüfung der früheren Scripts
+- Network Secret greift weiterhin nicht: HTTP 502 `injection failed ("gtmdemo…techzone.ibm.com")`.
+- `CXAISCRIPTADMIN` funktioniert als MCP-Tool; alle CX*-Scripts exportiert nach `scripts/autoscripts/`
+  (+ `meta/` mit Variablen und Launch Points).
+- Befunde in `docs/pruefung-fruehere-scripts.md`: Analyse lauffähig, aber lückenhaft (Scripts mit Status
+  Draft werden übersprungen, Angebots-Scripts und PRESENTATIONXML fehlen); Fix PRESENTATION_DEFAULT nicht
+  ausführen; CXLICOFFAPI per MCP unbenutzbar (keine IN-Variablen), CXLICOFFBUTTONCHECK ohne Launch Points.
+- Offen: CXEXPENSES-Feld COUNT oder AMOUNT im 9.2-System?

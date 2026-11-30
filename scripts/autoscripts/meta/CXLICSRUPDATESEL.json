@@ -1,0 +1,51 @@
+{
+  "aitool": false,
+  "description": "CXLICSRUPDATESEL",
+  "language": "jython",
+  "launchpoints": [
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "",
+      "launchpointname": "CXLICOFFYYES",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    },
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "",
+      "launchpointname": "CXLICOFFYNO",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    },
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "",
+      "launchpointname": "CXLICOFFNYES",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    },
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "",
+      "launchpointname": "CXLICOFFNNO",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    }
+  ],
+  "loglevel": "ERROR",
+  "script": "CXLICSRUPDATESEL",
+  "status": "Draft",
+  "variables": []
+}

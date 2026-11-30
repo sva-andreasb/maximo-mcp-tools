@@ -1,0 +1,10 @@
+{
+  "aitool": false,
+  "description": "",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "INFO",
+  "script": "CXSSOFFERLIB",
+  "status": "Draft",
+  "variables": []
+}

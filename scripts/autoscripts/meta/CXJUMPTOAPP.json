@@ -1,0 +1,21 @@
+{
+  "aitool": false,
+  "description": "CXJUMPTOAPP",
+  "language": "jython",
+  "launchpoints": [
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "CXJUMPTOAPP",
+      "launchpointname": "CXJUMPTOAPP",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    }
+  ],
+  "loglevel": "ERROR",
+  "script": "CXJUMPTOAPP",
+  "status": "Draft",
+  "variables": []
+}

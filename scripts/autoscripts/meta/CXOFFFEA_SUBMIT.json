@@ -1,0 +1,10 @@
+{
+  "aitool": false,
+  "description": "CXOFFFEA_SUBMIT",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "ERROR",
+  "script": "CXOFFFEA_SUBMIT",
+  "status": "Draft",
+  "variables": []
+}

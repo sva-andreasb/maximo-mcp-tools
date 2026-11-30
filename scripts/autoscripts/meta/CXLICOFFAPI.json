@@ -1,0 +1,10 @@
+{
+  "aitool": false,
+  "description": "REST-Fassade fuer das Lizenz-Angebot CXLICOFF (Self Serve / MAF)",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "ERROR",
+  "script": "CXLICOFFAPI",
+  "status": "Draft",
+  "variables": []
+}

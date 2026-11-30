@@ -1,0 +1,21 @@
+{
+  "aitool": false,
+  "description": "CXLICSRSAVE",
+  "language": "jython",
+  "launchpoints": [
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "",
+      "launchpointname": "CXLICOFFSAVE",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    }
+  ],
+  "loglevel": "ERROR",
+  "script": "CXLICSRSAVE",
+  "status": "Draft",
+  "variables": []
+}

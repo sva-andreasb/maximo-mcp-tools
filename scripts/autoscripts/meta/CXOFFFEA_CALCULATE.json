@@ -1,0 +1,21 @@
+{
+  "aitool": false,
+  "description": "CXOFFFEA_CALCULATE",
+  "language": "jython",
+  "launchpoints": [
+    {
+      "actionname": "",
+      "active": true,
+      "attributename": "",
+      "condition": "",
+      "description": "",
+      "launchpointname": "CXCALC",
+      "launchpointtype": "ACTION",
+      "objectname": ""
+    }
+  ],
+  "loglevel": "ERROR",
+  "script": "CXOFFFEA_CALCULATE",
+  "status": "Draft",
+  "variables": []
+}

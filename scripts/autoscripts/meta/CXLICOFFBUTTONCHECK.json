@@ -1,0 +1,10 @@
+{
+  "aitool": false,
+  "description": "CXLICOFFBUTTONCHECK",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "ERROR",
+  "script": "CXLICOFFBUTTONCHECK",
+  "status": "Draft",
+  "variables": []
+}

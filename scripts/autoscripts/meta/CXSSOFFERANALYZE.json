@@ -1,0 +1,67 @@
+{
+  "aitool": false,
+  "description": "Prüft, warum Service-Angebote aus 9.1 in Self Serve 9.2 nicht laufen. Nur lesend.",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "ERROR",
+  "script": "CXSSOFFERANALYZE",
+  "status": "Draft",
+  "variables": [
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "itemsetid",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "maxresults",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "mode",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "offering",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "responseBody",
+      "vartype": "OUT"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "scripts",
+      "vartype": "IN"
+    },
+    {
+      "description": "",
+      "literaldatatype": "ALN",
+      "varbindingtype": "LITERAL",
+      "varbindingvalue": "",
+      "varname": "status",
+      "vartype": "IN"
+    }
+  ]
+}
