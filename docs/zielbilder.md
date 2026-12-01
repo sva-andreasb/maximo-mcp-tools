@@ -17,7 +17,7 @@ Grundlagen: `offers/<ITEMNUM>/original/` (Beschreibung, Scripts, Dialoge), Video
 | Conditional Sigoptions | ja (Fix 9.1) | DT423776 |
 | Buttons mit eigenem `mxevent` (CXJUMPTOAPP, CXCALC, CXLICOFF*) | **nein**, werden nicht angezeigt | Smoke-Test |
 | Webclient-Logik (`service.webclientsession()`, `WebClientEvent`, Beans) | **nein** | Architektur von Self Serve (MAF/OSLC) |
-| Eigene Lookups aus LOOKUPS.xml (z. B. Bilder im Lookup) | vermutlich nein, nur Standard-Lookup der Domain | offen, im ersten Umbau prüfen |
+| Eigene Lookups aus LOOKUPS.xml (z. B. Bilder im Lookup) | nein im Standard; **ja mit Anpassung der Self-Serve-App** (erledigt für CXSWANTRAG) | `apps/SELFSERVE/README.md` |
 | Langbeschreibung | bis 9.2-Fix auf 255 Zeichen begrenzt | DT454189 |
 
 Self-Service-Center ist in 9.2 abgekündigt, eine Rückfallebene gibt es also nicht.
@@ -30,8 +30,8 @@ Self-Service-Center ist in 9.2 abgekündigt, eine Rückfallebene gibt es also ni
 2. **Custom-Dialog behalten, aber entschlacken.** Nur Elemente, die Self Serve rendert: Reiter, Sections,
    Textfelder, Static Text, Tabellen. Webclient-Buttons, eigene Lookups und HTML-Labels raus oder ersetzen.
    Ein fehlerhaftes Element kann die ganze Seite blockieren (CXSWANTRAG).
-3. **Self-Serve-App (MAF) nur anpassen, wo es ohne nicht geht.** Für MAF-Konfiguration fehlen `claudeai`
-   heute die Rechte (403 auf `graphite/MAFCONFIG`).
+3. **Self-Serve-App (MAF) nur anpassen, wo es ohne nicht geht.** Weg: Application configuration
+   (Host `appconfig.…`), siehe `apps/SELFSERVE/README.md`.
 4. **Jede Änderung per Script und Dry-Run**, Quelltext in `scripts/autoscripts/`, Abnahme per Playwright
    (Testfälle in `docs/soll-ablauf-self-serve.md`).
 
@@ -134,5 +134,5 @@ schon vor dem AddToCart am SR an (sonst schlägt die Anhang-Prüfung immer fehl)
 3. CXLICOFF: Massenaktion über ein Feld abgelehnt, Zeilenauswahl mit Buttons bleibt.
 4. CXFEA: Summe automatisch statt Button, einverstanden.
 
-Folge: CXSWANTRAG und CXLICOFF brauchen eine Anpassung der Self-Serve-App (MAF). Dafür braucht `claudeai`
-Zugriff auf die MAF-Konfiguration (heute 403 auf `graphite/MAFCONFIG`).
+Folge: CXSWANTRAG und CXLICOFF brauchen eine Anpassung der Self-Serve-App (MAF). Der Zugang über Application configuration
+funktioniert seit 2026-12-01 (der 403 war nur der gesperrte Host `appconfig.…`); CXSWANTRAG-Lookup mit Bildern ist umgesetzt.

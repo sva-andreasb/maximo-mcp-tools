@@ -33,7 +33,8 @@ for business object SR`, Schritt `ADD-SR-TO-CART`. Der erste Reiter bleibt dann 
 Erzeugt aus dem Original mit `python3 tools/build-cxswantrag-dialog.py` (Original bleibt unverändert):
 1. Section-Labels im ersten Reiter werden zu `statictext` mit Fettschrift.
 2. `helpgrid` wird zu `statictext`.
-3. Hyperlink `CXLAUNCH_ANFNEU` entfällt (Ziel unbekannt, siehe „Offen“).
+3. Hyperlink `CXLAUNCH_ANFNEU` wird zu `statictext` mit HTML-Link (CXJUMP-Muster, seit 2026-12-01). Ziel vorerst die
+   Self-Serve-Suche nach „Anforderung“, siehe „Offen“.
 4. HTML im Label der Software-Auswahl entfernt.
 5. Section „Link zum Angebot“ samt Datenquelle `MAXPROPVALUE` entfernt.
 6. IDs mit Präfix `ss`, damit nichts mit dem Original kollidiert.
@@ -59,11 +60,19 @@ Dateien:
 - Hinweis zur Schwelle: Getestet sind 3 Labels im ersten Reiter (Fehler) und 1 Label (kein Fehler). Zwei Labels sind nicht
   getestet. Die Analyzer-Regel `SECTION_LABEL_FIRST_TAB` meldet ab 2.
 
+## Stand 2026-12-01
+- **Software-Lookup mit Bildern läuft** über eine Anpassung der Self-Serve-App, siehe [apps/SELFSERVE/README.md](../../apps/SELFSERVE/README.md).
+  Daten aus Script `CXSWLOOKUPIMG`. Getestet mit `tests/selfserve/cxswantrag-lookup.js`: Dialog mit Bildern, Auswahl
+  setzt das Feld, `CDUICRUPDATE` antwortet 200, Bild erscheint unter dem Feld.
+- **Link „Antrag Anforderungsmanagement“** wieder im Dialog (`CXSWAntrag05SS_anflink`), per Application Designer importiert
+  (Importdatei = `apps/PMSCOFFER/PMSCOFFER-2026-12-01-vor-anflink.xml` mit ersetztem Dialog `CXSWAntrag05SS`; die Sicherung
+  davor ist genau diese Datei), in Self Serve sichtbar.
+- `bob`/`CTGRC2508E`: laut Andreas vermutlich offene Sessions, Standardstandort ist gesetzt.
+
 ## Offen
-- **Ziel von `CXLAUNCH_ANFNEU`:** Es gibt kein Script dieses Namens (`CXAISCRIPTADMIN list` mit Filter `ANF` und `CXLAUNCH`).
-  Die Beschreibung nennt es nicht. Wohin der Link „Antrag Anforderungsmanagement“ führen soll, muss der Fachbereich sagen.
-- **Software-Lookup** `CXSWCATLOOKUP4` auf `TABLEVALUE1`: im Screenshot erscheint das Feld, ob der Lookup in Self Serve
-  die Software mit Bild liefert, ist noch nicht getestet. Bilder brauchen vermutlich eine MAF-Anpassung (403 auf `MAFCONFIG`).
+- **Ziel von `CXLAUNCH_ANFNEU`:** Kein Script, keine Sigoption, kein Launch-in-Context-Eintrag dieses Namens im System, kein
+  Angebot zu „Anforderung“. Der Link führt deshalb vorerst auf die Self-Serve-Suche. Sobald das Zielangebot feststeht,
+  `ANF_URL` in `tools/build-cxswantrag-dialog.py` auf `…/selfserve/index.html?_p=offering&value=<ITEMNUM>…` setzen.
 - Felder `Gültig ab/bis` zeigen das Datumsformat `M/D/YY`, das Original hat `DATELOOKUP`. Prüfen, ob die Eingabe ankommt.
 - „Lokale Installation auf folgendem System“ ist als Pflicht markiert, obwohl es nur bei „Lokale Installation“ gebraucht wird.
   Prüfen, ob das schon im Original so war.

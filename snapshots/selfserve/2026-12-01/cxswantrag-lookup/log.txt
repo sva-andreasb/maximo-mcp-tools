@@ -1,0 +1,7 @@
+200 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/script/CXSWLOOKUPIMG?lean=1&relativeuri=1&internalvalues=1&checkesig=1
+feld gefunden: 1
+200 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/script/CXSWLOOKUPIMG?lean=1&relativeuri=1&internalvalues=1&checkesig=1
+dialog: 1
+bilder im dialog: 33
+200 https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/script/CDUICRUPDATE?interactive=1&lean=1&relativeuri=1&internalvalues=1&check
+feldwert: Word Office XP Standard

@@ -4,7 +4,8 @@ Aenderungen (Begruendung: docs/self-serve-dialog-parser.md, Befund 2026-11-30 'r
  1. <section label=...> im ersten Reiter -> statictext mit Fettschrift (Self Serve bricht sonst mit
     "Cannot read properties of undefined (reading 'label')" ab).
  2. helpgrid -> statictext (helpgrid wird ignoriert).
- 3. Hyperlink mit mxevent CXLAUNCH_ANFNEU -> entfaellt (Ziel unbekannt, offene Frage).
+ 3. Hyperlink mit mxevent CXLAUNCH_ANFNEU -> statictext mit HTML-Link (CXJUMP-Muster). Ziel vorerst die Self-Serve-Suche
+    nach 'Anforderung', bis das Zielangebot feststeht (ANF_URL unten anpassen).
  4. HTML im Label der Software-Auswahl entfernt.
  6. Numerische IDs bekommen das Praefix 'ss' (wie CXJumpSS).
  5. Header-Section "Link zum Angebot" (Webclient-Deeplink, statictext mit Parametern aus MAXPROPVALUE) und deren
@@ -39,8 +40,12 @@ t = re.sub(r'<section\b[^>]*?>', fix_section, t)
 
 # helpgrid -> statictext
 t = re.sub(r'<helpgrid id="([^"]+)" innerhtml="([^"]*)"/>', r'<statictext id="CXSWAntrag05SS_\1" label="\2"/>', t)
-# Hyperlink mit Webclient-Event entfernen
-t = re.sub(r'\s*<hyperlink\b[^>]*mxevent="CXLAUNCH_ANFNEU"[^>]*/>', '', t)
+# Hyperlink mit Webclient-Event -> statictext mit HTML-Link (Self Serve rendert statictext als HTML)
+ANF_URL = '/maximo/oslc/graphite/selfserve/index.html?_p=search&amp;value=Anforderung&amp;type=0#/search'
+ANF = ('<statictext id="CXSWAntrag05SS_anflink" label="&lt;a href=&quot;%s&quot; target=&quot;_top&quot;&gt;'
+       '&lt;b&gt;Link zum Antrag Anforderungsmanagement&lt;/b&gt;&lt;/a&gt;"/>' % ANF_URL)
+t, k = re.subn(r'<hyperlink\b[^>]*mxevent="CXLAUNCH_ANFNEU"[^>]*/>', ANF, t)
+assert k == 1, k
 # HTML im Label des Software-Lookups
 t = re.sub(r'(<textbox cssclass="bgyellow" dataattribute="TABLEVALUE1" hidelabel=")true(" id="1568197458034" label=")[^"]*(")',
            r'\1false\2Softwarekatalog IT\3', t)

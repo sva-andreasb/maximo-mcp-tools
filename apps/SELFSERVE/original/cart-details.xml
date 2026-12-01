@@ -1,0 +1,102 @@
+<page id="cartdetail" padding="false" title="Review your request" controller="AddtoCartController">
+  <states id="n8dn2">
+    <state name="settitle" value=" " type="string" id="waxx5"/>
+    <state name="setsubtitle" value=" " type="string" id="z2jzd"/>
+    <state name="setsubtitlenew" value=" " type="string" id="dkzvj"/>
+    <state name="isLoadFirst" value="true" type="boolean" id="ajkby"/>
+    <state name="hasData" value="false" type="boolean" id="g5pm6"/>
+    <state name="hasError" value="false" type="boolean" id="wg792"/>
+  </states>
+  <maximo-datasource order-by="changedate desc" id="srm_cartDataDS" domain-internal-where="status=DRAFT" where="requestedfor=&quot;{app.userInfo.personid}&quot; and carttype=&quot;SELFSERVE&quot;" pre-load="true" object-structure="SRM_CART">
+    <schema id="p223w">
+      <attribute name="*" unique-id="true" title=" " id="bn26w"/>
+    </schema>
+  </maximo-datasource>
+  <json-datasource id="cartdataDS" id-attribute="ticketuid" selection-mode="single" schema="schema" src="[{}]">
+    <!-- Defect 137494: MIT 9.2.25 | 08-Mar | Bundling of Offerings | Sorting is not working in 'Review Your Request' Page. -->
+    <schema id="edxgk">
+      <attribute name="description" searchable="true" sortable="true" title="Description" id="kpjvp"/>
+      <attribute name="requestedfor" searchable="true" sortable="true" title="Requested For" id="dq42e"/>
+      <attribute name="pmscquantity" searchable="false" sortable="true" title="Quantity" id="ve56x"/>
+      <attribute name="pmsconetimeprice" searchable="false" sortable="true" title="One-Time Unit Price" id="bjmbm"/>
+      <attribute name="pmscrecurringprice" searchable="false" sortable="true" title="Recurring Unit Price" id="b2r52"/>
+    </schema>
+  </json-datasource>
+  <json-datasource id="submitErrorDS" src="[{}]" pre-load="true" selection-mode="none"/>
+  <dialogs id="g8j8b">
+    <dialog title="Confirm Submission" on-primary-action="submitAllCartData" id="confirmation_submission" size="sm" primary-action-text="Submit" secondary-action-text="Cancel">
+      <box id="ewn2v">
+        <label wrap="true" label="Do you want to proceed with submitting the requested item(s)?" id="y_6gj"/>
+      </box>
+    </dialog>
+    <dialog title="Confirm delete" on-primary-action="deleteCartItem" id="confirmation_delete" size="sm" primary-action-text="Delete" secondary-action-text="Cancel" danger="true">
+      <box id="drvp9">
+        <label wrap="true" label="Are you sure you want to delete this item from your request?" id="w3j8y"/>
+      </box>
+    </dialog>
+    <dialog title="{page.state.settitle}" id="submission_failed" sm-auto-height="true" primary-action-text="Ok">
+      <box fill-parent="true" direction="column" id="y44r3">
+        <box padding-top="-1" direction="column" id="kn5e9">
+          <label wrap="true" label="{page.state.setsubtitle}" id="xdqx2"/>
+        </box>
+        <box hidden="{!page.state.hasErrorData}" id="wjagg">
+          <repeat datasource="submitErrorDS" id="zdy8w">
+            <component slot="item" id="dz9mk">
+              <box children-sizes="1,99" direction="row" fill-parent="true" id="jmg9z">
+                <box id="p7jvg">
+                  <icon icon="maximo:dot" class-name="icontop" size="16" id="aa356"/>
+                </box>
+                <box id="m42ev">
+                  <label label="{item.error}" color="support-01" id="jq2a6"/>
+                </box>
+              </box>
+            </component>
+          </repeat>
+        </box>
+      </box>
+    </dialog>
+  </dialogs>
+  <header-template enable-white-background="true" mode="sticky" stack-breadcrumbs-with-tabs="true" show-current-page-in-bread-crumb="false" hide-breadcrumb="false" bread-crumb-icon-name="home" title="Review your request" sub-title="Review and submit the items in your request before proceeding" id="nndpd"/>
+  <box background-color="field-02" direction="column" size="100" id="mz5_2">
+    <table has-batch-action-toolbar="false" can-reorder-columns="false" has-column-config="false" disable-parent-selection="false" display-row-count="false" datasource="cartdataDS" can-filter="true" can-search="false" id="x6_qk" rows-per-page="5" use-radio-button-single-select="false">
+      <toolbar-actions id="bbq7b">
+        <!-- change-page is a system event handler that knows how to change pages. The on-click-arg is passing the page name and a params object. The information in the params object is passed on the URL to the receiving page, and can be accesses using page.params.ids. -->
+        <button hidden="false" on-click="change-page" on-click-arg="{{&quot;name&quot;: &quot;requestService&quot;}}" icon="carbon:add" slot="action-button" label="Add more" id="bp46d"/>
+      </toolbar-actions>
+      <table-column name="description" label="Offering" placeholder-text="Offering" id="w63_n" width="250">
+        <box id="mqgwp">
+          <link wrap="true" on-click="redirectToOfferingPage" on-click-arg="{item}" label="{item.description}" id="e_qjv"/>
+        </box>
+      </table-column>
+      <table-column name="requestedfor" label="Requested for" placeholder-text="Requested for" id="kg2en" width="300">
+        <box padding-start="-0.4" id="m3na6">
+          <label label="{item.requestedfor}" id="qpn43"/>
+        </box>
+      </table-column>
+      <table-column name="pmscquantity" label="Quantity" placeholder-text="Quantity" id="d4k73" width="180">
+        <box padding-start="-0.4" id="v5w3g">
+          <label label="{item.pmscquantity}" id="bg2w8"/>
+        </box>
+      </table-column>
+      <table-column name="pmsconetimeprice" label="One-Time Unit Price" placeholder-text="One-Time Unit Price" id="xmgb8" width="220">
+        <box padding-start="-0.4" id="vp562">
+          <!-- Defect 137493: MIT 9.2.25 | 08-Mar | Bundling of Offerings | One-Time Unit Price is not showing as per Figma. -->
+          <label label="{item.pmsccurrency ?item.pmsccurrency : '' } {item.pmsconetimeprice}" id="y7mvn"/>
+        </box>
+      </table-column>
+      <table-column name="pmscrecurringprice" label="Recurring Unit Price" placeholder-text="Recurring Unit Price" width="305" id="qnzbn">
+        <box padding-start="-0.4" id="mdrbb">
+          <label label="{item.pmsccurrency ?item.pmsccurrency : '' } {item.pmscrecurringprice}" id="z7jx2"/>
+        </box>
+      </table-column>
+      <row-actions id="n9ny4g">
+        <row-action on-action="redirectToOfferingPage" on-action-arg="{event.item}" label="Edit" icon="carbon:edit" overflow="false" id="ajhw5"/>
+        <row-action on-action="confirmCartDeletion" on-action-arg="{event.item}" label="Delete" icon="carbon:close" overflow="false" id="ylg2yy"/>
+      </row-actions>
+    </table>
+    <box background-color="field-01" fill-parent="true" padding-top="3" children-sizes="5,7,20" id="njm84">
+      <button label="Cancel" on-click="backToOriginPage" class-name="requestbtnwidth" kind="secondary" id="qvexe"/>
+      <button label="Submit Request" disabled="{page.state.hasData == 0 ? true: (page.state.hasError? true: false)}" on-click="confirmSubmitAllCart" id="abjpw"/>
+    </box>
+  </box>
+</page>

@@ -112,6 +112,7 @@
 								</sectionrow>
 							</section>
 							<statictext id="CXSWAntrag05SS_1566829137812" label="&lt;b&gt;Hinweis:&lt;/b&gt; Die Angabe einer Software ist stets erforderlich. Sollte die gewünschte Software nicht im Katalog enthalten sein, beantragen Sie diese bitte mit dem Antrag unter dem nachfolgenden Link. Es erfolgt dann eine Prüfung durch das Anforderungsmanagement, ob das Produkt in den Softwarekatalog der BaFin aufgenommen werden soll."/>
+							<statictext id="CXSWAntrag05SS_anflink" label="&lt;a href=&quot;/maximo/oslc/graphite/selfserve/index.html?_p=search&amp;value=Anforderung&amp;type=0#/search&quot; target=&quot;_top&quot;&gt;&lt;b&gt;Link zum Antrag Anforderungsmanagement&lt;/b&gt;&lt;/a&gt;"/>
 						</section>
 						<section border="false" collapsed="false" id="ss1566829137815" textcss="pmscoffcat_text_node">
 							<section id="ss1567674681057">
