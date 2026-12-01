@@ -34,7 +34,7 @@ Erzeugt aus dem Original mit `python3 tools/build-cxswantrag-dialog.py` (Origina
 1. Section-Labels im ersten Reiter werden zu `statictext` mit Fettschrift.
 2. `helpgrid` wird zu `statictext`.
 3. Hyperlink `CXLAUNCH_ANFNEU` wird zu `statictext` mit HTML-Link (CXJUMP-Muster, seit 2026-12-01). Ziel vorerst die
-   Self-Serve-Suche nach „Anforderung“, siehe „Offen“.
+   Self-Serve-Suche nach „Anforderung“ (der Antrag existiert in diesem System nicht, laut Andreas in Ordnung).
 4. HTML im Label der Software-Auswahl entfernt.
 5. Section „Link zum Angebot“ samt Datenquelle `MAXPROPVALUE` entfernt.
 6. IDs mit Präfix `ss`, damit nichts mit dem Original kollidiert.
@@ -67,6 +67,8 @@ Dateien:
 - **Link „Antrag Anforderungsmanagement“** wieder im Dialog (`CXSWAntrag05SS_anflink`), per Application Designer importiert
   (Importdatei = `apps/PMSCOFFER/PMSCOFFER-2026-12-01-vor-anflink.xml` mit ersetztem Dialog `CXSWAntrag05SS`; die Sicherung
   davor ist genau diese Datei), in Self Serve sichtbar.
+- Optik: weiße Textboxen entfernt, Tabelle „Add Building“ weg, Reiter „Bereits zugeordnete Lizenzen“ zeigt die Lizenzen der
+  Person aus „Beantragt für“ (Script `CXSWLICENSES`). Details in `apps/SELFSERVE/README.md`.
 - `bob`/`CTGRC2508E`: laut Andreas vermutlich offene Sessions, Standardstandort ist gesetzt.
 
 ## Offen
@@ -76,7 +78,6 @@ Dateien:
 - Felder `Gültig ab/bis` zeigen das Datumsformat `M/D/YY`, das Original hat `DATELOOKUP`. Prüfen, ob die Eingabe ankommt.
 - „Lokale Installation auf folgendem System“ ist als Pflicht markiert, obwohl es nur bei „Lokale Installation“ gebraucht wird.
   Prüfen, ob das schon im Original so war.
-- Die Tabelle „Add Building“ wird angezeigt, ist aber leer (kein Ziel erkennbar). Fachbereich fragen, ob sie gebraucht wird.
 - Submit erzeugt einen SR. Im Test nie abgeschickt.
 - Der Test lief als `claudeai`. Mit `bob` meldet Self Serve weiter `CTGRC2508E` (Ursache offen, siehe unten).
 

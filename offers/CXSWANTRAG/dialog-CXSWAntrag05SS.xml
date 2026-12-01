@@ -147,13 +147,6 @@
 									<blankline id="ss1566829137891"/>
 								</sectioncol>
 							</sectionrow>
-							<table id="ss1566829137893" inputmode="readonly" label="Zugeordnete Lizenzen" relationship="PMSCAFFECTEDPERSON.TLOAMLICINTDIST">
-								<tablebody displayrowsperpage="20" id="ss1566829137895">
-									<tablecol dataattribute="LICENSENUM" id="ss1566829137898"/>
-									<tablecol dataattribute="TLOAMLICENSE.DESCRIPTION" id="ss1566829137901"/>
-								</tablebody>
-								<tabledetails id="ss1566829137905"/>
-							</table>
 						</section>
 					</sectioncol>
 					<sectioncol id="ss1566829137908" width="20%"/>

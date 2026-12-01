@@ -14,7 +14,7 @@ Die alte Meldung „403 auf graphite/MAFCONFIG“ war nur der fehlende Host, kei
 `node tools/appconfig/publish.js <statedir> SELFSERVE apps/SELFSERVE/custom` speichert geänderte Dateien
 (PUT `config/server/application/SELFSERVE`) und startet Publish (POST, Dauer etwa 1 bis 2 Minuten).
 Kontrolle: neue Zeile in MAFAPPDATA (`appid='SELFSERVE'`, REVISION steigt). Build-Log: `config/server/logs/SELFSERVE/download` (ZIP).
-Erste Lieferung 2026-12-01: Revision 1 (07:58 UTC), Revision 2 (08:10 UTC, ohne Auswahl-Checkboxen).
+Lieferungen 2026-12-01: Revision 1 (07:58 UTC), Revision 2 (08:10 UTC, ohne Auswahl-Checkboxen), Revision 3 (10:10 UTC, Optik und Lizenzliste).
 
 **Zurücksetzen:** `node tools/appconfig/publish.js <statedir> SELFSERVE apps/SELFSERVE/original`.
 
@@ -33,3 +33,15 @@ Stolperstein: Bindings mit `[...]` wie `{app.state.map[item.value]}` brechen den
   `snapshots/selfserve/2026-12-01/cxswantrag-lookup/`.
 - Achtung bei Updates: ein IBM-Update von SELFSERVE bringt eine neue `app.xml`. Dann `original/` neu holen,
   `tools/build-selfserve-custom.py` erneut laufen lassen und veröffentlichen.
+
+## Anpassung 2: Optik der Angebotstexte (alle Angebote)
+Statictexts aus den Dialogen (Überschriften, Hinweise, Links) rendert Self Serve als Rich-Text-Anzeige mit weißem Hintergrund
+und 150px Mindesthöhe. `AppCustomizations.cxInjectCss` setzt für diese Anzeigen (`emrvd[n]`) Hintergrund transparent und
+Mindesthöhe 0. Andere Rich-Text-Anzeigen der App sind nicht betroffen.
+
+## Anpassung 3: Reiter „Bereits zugeordnete Lizenzen“ (CXSWANTRAG)
+Die Dialog-Tabelle `PMSCAFFECTEDPERSON.TLOAMLICINTDIST` kann Self Serve nicht lesen (Self-Serve-Tabellen zeigen nur Zeilen,
+die im Antrag erfasst werden) und zeigte sie als leere Tabelle „Add Building“. Sie ist aus dem Dialog entfernt.
+Stattdessen zeigt die App in diesem Reiter eine Liste aus Script `CXSWLICENSES` für die Person aus „Beantragt für“
+(`showSelectedTab` des OfferingControllers wird ergänzt). Im Testsystem hat nur `LIBERI` eine Zuordnung (Lizenz 1001, Notepad++).
+Diagnose/Screenshots: `node tests/selfserve/diag-cxswantrag-layout.js`, `snapshots/selfserve/2026-12-01/cxswantrag-layout/`.

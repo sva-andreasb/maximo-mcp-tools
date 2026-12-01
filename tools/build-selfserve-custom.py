@@ -4,6 +4,7 @@ Aenderungen (CXSWANTRAG, Software-Lookup mit Bild):
  1. json-datasource cx_sw_img_ds auf der Seite offering
  2. Dialog cx_sw_img_lookup (Liste mit Bild, Software, Beschreibung)
  3. Bild der gewaehlten Software unter Lookup-Feldern (item.cxImage, gesetzt von AppCustomizations.js)
+ 4. Lizenzliste fuer den Reiter "Bereits zugeordnete Lizenzen" (cx_lic_ds, sichtbar wenn page.state.cxShowLic)
 Die Logik steckt in apps/SELFSERVE/custom/AppCustomizations.js.
 Aufruf: python3 tools/build-selfserve-custom.py"""
 src = 'apps/SELFSERVE/original/app.xml'
@@ -47,5 +48,28 @@ IMG = '''</input-lookup-template>
 once('''on-click-arg="{item}" id="xmaer"/>
                       </input-lookup-template>''', '''on-click-arg="{item}" id="xmaer"/>
                       ''' + IMG)
+LICDS = '''<json-datasource id="cx_lic_ds" id-attribute="_id" src="{page.state.cxLicItems}" selection-mode="none" pre-load="false">
+        <schema id="cxlicsch">
+          <attribute name="_id" unique-id="true" id="cxlica0"/>
+          <attribute name="licensenum" title="Lizenz" id="cxlica1"/>
+          <attribute name="description" title="Beschreibung" id="cxlica2"/>
+        </schema>
+      </json-datasource>
+      '''
+once('<json-datasource id="dynamic_lookup_ds" ', LICDS + '<json-datasource id="dynamic_lookup_ds" ')
+
+LICBOX = '''<box hidden="{!page.state.cxShowLic}" direction="column" padding-top="1" padding-start="0.5" id="cxlicbox">
+              <label label="{page.state.cxLicTitle}" theme="header-x-small" wrap="true" id="cxliclb"/>
+              <data-list hidden="{!page.state.cxLicCount}" datasource="cx_lic_ds" border="false" show-search="false" show-single-select-icon="false" tight="true" id="cxliclist">
+                <list-item id="cxlicli">
+                  <box direction="column" id="cxlicrow">
+                    <label label="{item.description}" theme="header-x-small" id="cxlicdesc"/>
+                    <label label="{item.licensenum}" id="cxlicnum"/>
+                  </box>
+                </list-item>
+              </data-list>
+            </box>
+            '''
+once('<box border="false" id="bv2k3" ', LICBOX + '<box border="false" id="bv2k3" ')
 open(out, 'w', encoding='utf-8').write(x)
 print('geschrieben:', out)

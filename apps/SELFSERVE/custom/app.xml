@@ -2946,6 +2946,13 @@
           <attribute name="image" id="cxswa3"/>
         </schema>
       </json-datasource>
+      <json-datasource id="cx_lic_ds" id-attribute="_id" src="{page.state.cxLicItems}" selection-mode="none" pre-load="false">
+        <schema id="cxlicsch">
+          <attribute name="_id" unique-id="true" id="cxlica0"/>
+          <attribute name="licensenum" title="Lizenz" id="cxlica1"/>
+          <attribute name="description" title="Beschreibung" id="cxlica2"/>
+        </schema>
+      </json-datasource>
       <json-datasource id="dynamic_lookup_ds" id-attribute="_id" src="{page.state.lookupState}" selection-mode="single" pre-load="false">
         <schema id="e2k3q">
           <!-- <attribute name="*" unique-id="true" id="mwe_m"/> -->
@@ -3157,6 +3164,17 @@
                 </adaptive-row>
               </box>
             </repeat>
+            <box hidden="{!page.state.cxShowLic}" direction="column" padding-top="1" padding-start="0.5" id="cxlicbox">
+              <label label="{page.state.cxLicTitle}" theme="header-x-small" wrap="true" id="cxliclb"/>
+              <data-list hidden="{!page.state.cxLicCount}" datasource="cx_lic_ds" border="false" show-search="false" show-single-select-icon="false" tight="true" id="cxliclist">
+                <list-item id="cxlicli">
+                  <box direction="column" id="cxlicrow">
+                    <label label="{item.description}" theme="header-x-small" id="cxlicdesc"/>
+                    <label label="{item.licensenum}" id="cxlicnum"/>
+                  </box>
+                </list-item>
+              </data-list>
+            </box>
             <box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1')}" direction="column">
               <label hidden="{!page.state.isOfferingTableState}" label="{page.state.offeringTableActionState ? page.state.tableSection : page.state.addBuilding}" theme="large" id="rjbyq"/>
               <box hidden="{!page.state.isOfferingTableState}" id="zv36v">

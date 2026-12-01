@@ -1,0 +1,28 @@
+== Softwareauswahl
+strong# .editor-text-bold bg=rgba(0, 0, 0, 0) h=20 minh=0px dc=
+p# .editor-paragraph ltr bg=rgba(0, 0, 0, 0) h=24 minh=0px dc=
+div#emrvd3richTextViewerReadOnly .editor-input bg=rgba(0, 0, 0, 0) h=32 minh=0px dc=
+div# .editor-inner bg=rgba(0, 0, 0, 0) h=32 minh=0px dc=
+div# .editor-container bg=rgba(0, 0, 0, 0) h=38 minh=0px dc=
+div#emrvd3richTextViewerReadOnly_container .richTextContainer bg=rgba(0, 0, 0, 0) h=38 minh=0px dc=
+div#emrvd[3]-richtextViewer-container .richtextViewer-container bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=rich-text-viewer
+div# . bg=rgba(0, 0, 0, 0) h=0 minh=0px dc=
+div#kw72g[3] .mx--BorderLayout-Box mx--BorderLayout-Box-column bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=box
+div#{'da_vx[' + props.index + ']'}adaptiveCol .mx--adaptive-column bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=adaptive-column
+div#aprq_[3] .mx--adaptive-row bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=
+div# . bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=
+== Add Building
+
+== Hinweis:
+strong# .editor-text-bold bg=rgba(0, 0, 0, 0) h=20 minh=0px dc=
+p# .editor-paragraph ltr bg=rgba(0, 0, 0, 0) h=24 minh=0px dc=
+div#emrvd5richTextViewerReadOnly .editor-input bg=rgba(0, 0, 0, 0) h=32 minh=0px dc=
+div# .editor-inner bg=rgba(0, 0, 0, 0) h=32 minh=0px dc=
+div# .editor-container bg=rgba(0, 0, 0, 0) h=38 minh=0px dc=
+div#emrvd5richTextViewerReadOnly_container .richTextContainer bg=rgba(0, 0, 0, 0) h=38 minh=0px dc=
+div#emrvd[5]-richtextViewer-container .richtextViewer-container bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=rich-text-viewer
+div# . bg=rgba(0, 0, 0, 0) h=0 minh=0px dc=
+div#kw72g[5] .mx--BorderLayout-Box mx--BorderLayout-Box-column bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=box
+div#{'da_vx[' + props.index + ']'}adaptiveCol .mx--adaptive-column bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=adaptive-column
+div#aprq_[5] .mx--adaptive-row bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=
+div# . bg=rgba(0, 0, 0, 0) h=38 minh=auto dc=

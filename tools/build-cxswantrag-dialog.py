@@ -11,6 +11,9 @@ Aenderungen (Begruendung: docs/self-serve-dialog-parser.md, Befund 2026-11-30 'r
  5. Header-Section "Link zum Angebot" (Webclient-Deeplink, statictext mit Parametern aus MAXPROPVALUE) und deren
     datasrc entfernt: Self Serve schickt sie als spi:statictexts mit 'null.propvalue' an CDUIDRAFTCR,
     Antwort BMXAA4187E 'relationship NULL does not exist for business object SR'.
+ 7. Tabelle PMSCAFFECTEDPERSON.TLOAMLICINTDIST im Reiter 'Bereits zugeordnete Lizenzen' entfernt: Self Serve macht daraus
+    die leere Tabelle 'Add Building' und liest die Daten nicht. Die Liste zeigt jetzt die Self-Serve-Anpassung
+    (apps/SELFSERVE, Script CXSWLICENSES).
 Aufruf: python3 tools/build-cxswantrag-dialog.py [Ausgabedatei]"""
 import re, sys
 src = 'offers/CXSWANTRAG/original/artifacts/dialog-cxswantrag05.xml'
@@ -52,5 +55,7 @@ t = re.sub(r'(<textbox cssclass="bgyellow" dataattribute="TABLEVALUE1" hidelabel
 x = x[:a] + t + x[b:]
 # 6. Numerische IDs mit Praefix 'ss' (wie bei CXJumpSS), damit nichts mit dem Original-Dialog kollidiert.
 x = re.sub(r'(\b(?:id|datasrc|sigoptiondatasrc|parentdatasrc)=")(\d+)(")', r'\1ss\2\3', x)
+x, k = re.subn(r'\s*<table id="ss1566829137893"[^>]*relationship="PMSCAFFECTEDPERSON.TLOAMLICINTDIST">.*?</table>', '', x, flags=re.S)
+assert k == 1, k
 open(out, 'w', encoding='utf-8').write(x)
 print('geschrieben:', out, '| Ueberschriften:', n[0])

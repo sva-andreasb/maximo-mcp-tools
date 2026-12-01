@@ -1,0 +1,5 @@
+200 GET https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/os/CDUIOFF?oslc.where=spi%3Aitemid%3D489&oslc.select=*&lean=1&relativeuri=1&internalvalues=1&checkesig=1
+200 GET https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/os/cduioff?oslc.select=_imagelibref%2Cdoclinks&oslc.pageSize=100&oslc.where=itemid%3D489&collectioncount=1&ignorecollectionref=1&relativeuri=1&addschema=1&requestType=
+200 GET https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/os/cduioff/_Q1hTV0FOVFJBRy9TRVQx/doclinks?oslc.select=*&docdownloadid=1&oslc.pageSize=100&collectioncount=1&ignorecollectionref=1&relativeuri=1&addschema=1&lean=1&inte
+200 GET https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/jsonschemas/CDUIOFF?oslc.select=*&requestType=undefined&lean=1&relativeuri=1&internalvalues=1&checkesig=1
+200 POST https://gtmdemo.manage.inst1.apps.itz-fys45i.hub04-lb.techzone.ibm.com/maximo/oslc/script/CDUIDRAFTCR?interactive=1&lean=1&relativeuri=1&internalvalues=1&checkesig=1
