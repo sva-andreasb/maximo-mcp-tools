@@ -45,3 +45,17 @@ die im Antrag erfasst werden) und zeigte sie als leere Tabelle „Add Building�
 Stattdessen zeigt die App in diesem Reiter eine Liste aus Script `CXSWLICENSES` für die Person aus „Beantragt für“
 (`showSelectedTab` des OfferingControllers wird ergänzt). Im Testsystem hat nur `LIBERI` eine Zuordnung (Lizenz 1001, Notepad++).
 Diagnose/Screenshots: `node tests/selfserve/diag-cxswantrag-layout.js`, `snapshots/selfserve/2026-12-01/cxswantrag-layout/`.
+
+## Anpassung 4: Bedingte Felder (CX_RULES, 2026-12-02)
+`CX_RULES` in `AppCustomizations.js`: Zielfeld nur sichtbar und Pflicht, wenn ein anderes Feld einen bestimmten Wert hat.
+Erste Regel (CXSWANTRAG): „Lokale Installation auf folgendem System“ (`CX_SWANTRAG_ASSET`) nur bei „Lokale Installation“
+(`CX_SWANTRAG_LOCAL`) = `Yes`. Die Regel läuft nach dem Laden des Entwurfs und nach jeder Antwort von `CDUICRUPDATE`.
+Self Serve prüft beim Absenden `requiredModel && !hiddenModel`, die Pflicht greift also nur bei „Yes“.
+
+Warum nicht nur auf dem Server: `CDUICRUPDATE` übernimmt die Kennzeichen, die der Client mitschickt (`spi:ishidden`,
+`spi:isrequired`). Flags aus einem Launch Point werden damit überschrieben (getestet mit `tests/selfserve/diag-cxswantrag-update.js`).
+Serverseitig läuft zusätzlich `CXSWLOCALINST` (Attribut-Startpunkt `TICKETSPEC.ALNVALUE`): bei „No“ wird ein erfasster
+Systemname geleert. Ein Init-Startpunkt auf TICKETSPEC (`CXSWLOCALINST_INIT`) hat das Anlegen des Entwurfs scheitern
+lassen und ist inaktiv. Startpunkte legt `CXAIADDLP` an.
+Test: `node tests/selfserve/diag-cxswantrag-update.js Yes No` (Ausgabe: Feld vorher unsichtbar, nach Yes sichtbar mit Pflicht-Stern,
+nach No unsichtbar). Revision 5 (2026-12-02 14:31 UTC).

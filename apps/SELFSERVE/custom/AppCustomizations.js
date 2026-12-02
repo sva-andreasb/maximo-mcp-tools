@@ -7,6 +7,12 @@
 // Reiter "Bereits zugeordnete Lizenzen": Liste aus Script CXSWLICENSES fuer die Person aus "Beantragt fuer".
 // Statictexts der Angebote (rich-text-viewer emrvd) ohne weisse Box und ohne Mindesthoehe 150px (CSS unten).
 
+// Bedingte Felder: Zielfeld nur sichtbar und Pflicht, wenn das Bedingungsfeld den Wert hat.
+// Self Serve prueft beim Absenden requiredModel && !hiddenModel und schickt die Flags mit jedem CDUICRUPDATE an den Server.
+const CX_RULES = [
+  { when: 'CX_SWANTRAG_LOCAL', equals: 'Yes', target: 'CX_SWANTRAG_ASSET' } // CXSWANTRAG: Lokale Installation
+];
+
 class AppCustomizations {
   applicationInitialized(app) {
     this.app = app;
@@ -34,6 +40,7 @@ class AppCustomizations {
     if (page && page.name === 'offering') {
       this.cxPatch(page);
       this.cxLoadSoftware(page).catch(e => console.log('CXSWLOOKUPIMG', e));
+      [2000, 5000, 10000, 20000].forEach(ms => setTimeout(() => this.cxApplyRules(page), ms));
     }
   }
 
@@ -59,6 +66,17 @@ class AppCustomizations {
         return r;
       };
     }
+    ['updateOfferingAttributes', 'updateOfferingAttributesDS'].forEach(fn => {
+      if (typeof ctrl[fn] !== 'function') return;
+      const o = ctrl[fn].bind(ctrl);
+      ctrl[fn] = async function (...args) {
+        const r = await o(...args);
+        self.cxApplyRules(page);
+        // Beim Laden fuellt Self Serve die Felder teils erst danach: nachziehen.
+        [300, 1000, 3000].forEach(ms => setTimeout(() => self.cxApplyRules(page), ms));
+        return r;
+      };
+    });
     ctrl.cxSelectSoftware = sw => self.cxSelectSoftware(page, sw);
     ctrl.cxCloseSoftwareLookup = () => self.cxCloseSoftwareLookup(page);
     ctrl.cxPatched = true;
@@ -82,6 +100,21 @@ class AppCustomizations {
     await page.datasources.cx_lic_ds.load({ src: list, noCache: true });
     page.state.cxLicCount = list.length;
     if (!list.length) page.state.cxLicTitle = 'Für ' + pid + ' sind keine Lizenzen zugeordnet.';
+  }
+
+  cxApplyRules(page) {
+    const ds = page && page.datasources && page.datasources.offeringAttributesMetadata_ds;
+    if (!ds) return;
+    const items = ds.getItems();
+    CX_RULES.forEach(rule => {
+      const w = items.find(i => i.name === rule.when);
+      const t = items.find(i => i.name === rule.target);
+      if (!w || !t) return;
+      const on = String(w.value || '') === rule.equals;
+      t.hiddenModel = !on;
+      t.requiredModel = on;
+      if (!on) { t.invalid = false; try { ds.clearWarnings(t, 'value'); } catch (e) {} }
+    });
   }
 
   cxIsSoftware(item) {

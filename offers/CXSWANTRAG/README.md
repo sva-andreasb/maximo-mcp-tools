@@ -69,6 +69,8 @@ Dateien:
   davor ist genau diese Datei), in Self Serve sichtbar.
 - Optik: weiße Textboxen entfernt, Tabelle „Add Building“ weg, Reiter „Bereits zugeordnete Lizenzen“ zeigt die Lizenzen der
   Person aus „Beantragt für“ (Script `CXSWLICENSES`). Details in `apps/SELFSERVE/README.md`.
+- 2026-12-02: „Lokale Installation auf folgendem System“ nur sichtbar und Pflicht bei „Lokale Installation“ = Yes
+  (Self-Serve-Anpassung `CX_RULES`, Script `CXSWLOCALINST`, siehe `apps/SELFSERVE/README.md`).
 - `bob`/`CTGRC2508E`: laut Andreas vermutlich offene Sessions, Standardstandort ist gesetzt.
 
 ## Offen
@@ -76,8 +78,6 @@ Dateien:
   Angebot zu „Anforderung“. Der Link führt deshalb vorerst auf die Self-Serve-Suche. Sobald das Zielangebot feststeht,
   `ANF_URL` in `tools/build-cxswantrag-dialog.py` auf `…/selfserve/index.html?_p=offering&value=<ITEMNUM>…` setzen.
 - Felder `Gültig ab/bis` zeigen das Datumsformat `M/D/YY`, das Original hat `DATELOOKUP`. Prüfen, ob die Eingabe ankommt.
-- „Lokale Installation auf folgendem System“ ist als Pflicht markiert, obwohl es nur bei „Lokale Installation“ gebraucht wird.
-  Prüfen, ob das schon im Original so war.
 - Submit erzeugt einen SR. Im Test nie abgeschickt.
 - Der Test lief als `claudeai`. Mit `bob` meldet Self Serve weiter `CTGRC2508E` (Ursache offen, siehe unten).
 
