@@ -1,0 +1,12 @@
+/* Angebotsseite: Felder in zwei Spalten (ab 1056px Breite). Volle Breite fuer Texte, mehrzeilige Felder, Tabellen. */
+@media (min-width: 1056px) {
+  .infinite-loader:has(> [id^="q9p4w["]) { display: flex !important; flex-wrap: wrap; column-gap: 2rem; align-items: flex-end; max-width: 1200px; }
+  .infinite-loader > [id^="q9p4w["] { width: calc(50% - 1rem); box-sizing: border-box; }
+  .infinite-loader > [id^="q9p4w["]:has([id$="-richtextViewer-container"]),
+  .infinite-loader > [id^="q9p4w["]:has(textarea),
+  .infinite-loader > [id^="q9p4w["]:has(table) { width: 100%; }
+  /* Leere Eintraege (versteckte Felder, Klasse cx-empty setzt AppCustomizations) belegen keinen Platz */
+  .infinite-loader > [id^="q9p4w["].cx-empty { display: none !important; }
+  .infinite-loader > [id^="q9p4w["] .mx--adaptive-row > .mx--adaptive-column:first-child { flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; }
+  .infinite-loader > [id^="q9p4w["]:has([id$="-richtextViewer-container"]) .mx--adaptive-row > .mx--adaptive-column:first-child { max-width: 100% !important; }
+}
