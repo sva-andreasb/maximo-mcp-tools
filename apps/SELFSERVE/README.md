@@ -63,7 +63,7 @@ nach No unsichtbar). Revision 5 (2026-12-02 14:31 UTC).
 ## Anpassung 5: Zwei Spalten auf der Angebotsseite (alle Angebote, 2026-12-02)
 
 - Ab 1056 px Breite stehen die Felder eines Angebots in zwei Spalten (max. 1200 px Gesamtbreite). Auf schmalen Bildschirmen und am Handy bleibt alles einspaltig.
-- Texte (Rich-Text), mehrzeilige Felder (textarea) und Tabellen nehmen weiter die volle Breite ein.
+- Felder werden oben bündig ausgerichtet (`align-items: flex-start`). Mit `flex-end` stand ein Feld neben einem Dropdown tiefer, weil das Dropdown-Feld rund 20 px höher ist (größere Box und Abstand darunter). Texte (Rich-Text), mehrzeilige Felder (textarea) und Tabellen nehmen weiter die volle Breite ein.
 - Quelle: `custom/two-columns.css`. Der Inhalt wird ohne Kommentare als `CX_TWO_COLUMNS_CSS` in `AppCustomizations.js` gespiegelt und zusammen mit Anpassung 2 als `<style id="cx-selfserve-css">` eingefügt. Nach Änderungen an der CSS-Datei beide Stellen anpassen.
 - `cxStartEmptyMarker` (MutationObserver, 150 ms entprellt) markiert Feld-Container (`q9p4w[n]`) ohne sichtbaren Inhalt mit `cx-empty`, damit ausgeblendete Felder keine Lücken in der Spalte lassen.
 - Stolperfalle: `cx-empty` darf **nicht** `display:none` setzen. Sonst gilt der Container dauerhaft als leer und ein bedingt eingeblendetes Feld (Anpassung 4) erscheint nie wieder. Deshalb wird er nur auf Breite/Höhe 0 zusammengeschoben, und die Sichtbarkeitsprüfung schaut nur auf Vorfahren bis zum Container.
