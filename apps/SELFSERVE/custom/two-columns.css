@@ -6,7 +6,7 @@
   .infinite-loader > [id^="q9p4w["]:has(textarea),
   .infinite-loader > [id^="q9p4w["]:has(table) { width: 100%; }
   /* Leere Eintraege (versteckte Felder, Klasse cx-empty setzt AppCustomizations) belegen keinen Platz */
-  .infinite-loader > [id^="q9p4w["].cx-empty { display: none !important; }
+  .infinite-loader > [id^="q9p4w["].cx-empty { flex: 0 0 0 !important; width: 0 !important; height: 0 !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; }
   .infinite-loader > [id^="q9p4w["] .mx--adaptive-row > .mx--adaptive-column:first-child { flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; }
   .infinite-loader > [id^="q9p4w["]:has([id$="-richtextViewer-container"]) .mx--adaptive-row > .mx--adaptive-column:first-child { max-width: 100% !important; }
 }

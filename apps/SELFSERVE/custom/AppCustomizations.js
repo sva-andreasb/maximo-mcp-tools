@@ -6,9 +6,13 @@
 // Alle anderen Lookups laufen unveraendert ueber OfferingController.bindLookupData.
 // Reiter "Bereits zugeordnete Lizenzen": Liste aus Script CXSWLICENSES fuer die Person aus "Beantragt fuer".
 // Statictexts der Angebote (rich-text-viewer emrvd) ohne weisse Box und ohne Mindesthoehe 150px (CSS unten).
+// Zwei Spalten fuer die Angebotsfelder ab 1056px (CSS aus two-columns.css, versteckte Felder bekommen cx-empty).
 
 // Bedingte Felder: Zielfeld nur sichtbar und Pflicht, wenn das Bedingungsfeld den Wert hat.
 // Self Serve prueft beim Absenden requiredModel && !hiddenModel und schickt die Flags mit jedem CDUICRUPDATE an den Server.
+// Quelle: apps/SELFSERVE/custom/two-columns.css (beim Aendern hier nachziehen)
+const CX_TWO_COLUMNS_CSS = "@media (min-width: 1056px) { .infinite-loader:has(> [id^=\"q9p4w[\"]) { display: flex !important; flex-wrap: wrap; column-gap: 2rem; align-items: flex-end; max-width: 1200px; } .infinite-loader > [id^=\"q9p4w[\"] { width: calc(50% - 1rem); box-sizing: border-box; } .infinite-loader > [id^=\"q9p4w[\"]:has([id$=\"-richtextViewer-container\"]), .infinite-loader > [id^=\"q9p4w[\"]:has(textarea), .infinite-loader > [id^=\"q9p4w[\"]:has(table) { width: 100%; } .infinite-loader > [id^=\"q9p4w[\"].cx-empty { flex: 0 0 0 !important; width: 0 !important; height: 0 !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; } .infinite-loader > [id^=\"q9p4w[\"] .mx--adaptive-row > .mx--adaptive-column:first-child { flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; } .infinite-loader > [id^=\"q9p4w[\"]:has([id$=\"-richtextViewer-container\"]) .mx--adaptive-row > .mx--adaptive-column:first-child { max-width: 100% !important; } }";
+
 const CX_RULES = [
   { when: 'CX_SWANTRAG_LOCAL', equals: 'Yes', target: 'CX_SWANTRAG_ASSET' } // CXSWANTRAG: Lokale Installation
 ];
@@ -18,6 +22,25 @@ class AppCustomizations {
     this.app = app;
     this.app.state.cxSwImages = {};
     this.cxInjectCss();
+    this.cxStartEmptyMarker();
+  }
+
+  // Markiert Feld-Eintraege ohne sichtbaren Inhalt (versteckte Felder), damit sie im Zwei-Spalten-Raster keinen Platz belegen.
+  cxStartEmptyMarker() {
+    try {
+      let pending = false;
+      const mark = () => {
+        pending = false;
+        document.querySelectorAll('[id^="q9p4w["]').forEach(e => {
+          // Sichtbarkeit ohne das eigene cx-empty pruefen: kein Vorfahr bis e ist display:none
+          const shown = x => { for (let n = x; n && n !== e; n = n.parentElement) { if (getComputedStyle(n).display === 'none') return false; } return true; };
+          const vis = [...e.querySelectorAll('input,textarea,[role=button],p,label,img,table')].some(shown);
+          if (e.classList.contains('cx-empty') === vis) e.classList.toggle('cx-empty', !vis);
+        });
+      };
+      const obs = new MutationObserver(() => { if (!pending) { pending = true; setTimeout(mark, 150); } });
+      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    } catch (e) { console.log('cx marker', e); }
   }
 
   cxInjectCss() {
@@ -27,7 +50,8 @@ class AppCustomizations {
       st.id = 'cx-selfserve-css';
       st.textContent =
         '[id^="emrvd["][id$="-richtextViewer-container"] .editor-inner{background:transparent !important}' +
-        '[id^="emrvd["][id$="-richtextViewer-container"] .editor-input{min-height:0 !important;padding:0.25rem 0 !important}';
+        '[id^="emrvd["][id$="-richtextViewer-container"] .editor-input{min-height:0 !important;padding:0.25rem 0 !important}' +
+        CX_TWO_COLUMNS_CSS;
       document.head.appendChild(st);
     } catch (e) { console.log('cx css', e); }
   }
