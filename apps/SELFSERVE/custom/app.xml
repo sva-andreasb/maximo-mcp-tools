@@ -2953,6 +2953,22 @@
           <attribute name="description" title="Beschreibung" id="cxlica2"/>
         </schema>
       </json-datasource>
+      <json-datasource id="cx_lo_yes_ds" id-attribute="_id" src="{page.state.cxLo_yes}" selection-mode="multiple" pre-load="false">
+        <schema id="cxloyessch">
+          <attribute name="_id" unique-id="true" id="cxloyesa0"/>
+          <attribute name="description" searchable="true" title="Beschreibung" id="cxloyesa1"/>
+          <attribute name="yes" id="cxloyesa2"/>
+          <attribute name="no" id="cxloyesa3"/>
+        </schema>
+      </json-datasource>
+      <json-datasource id="cx_lo_no_ds" id-attribute="_id" src="{page.state.cxLo_no}" selection-mode="multiple" pre-load="false">
+        <schema id="cxlonosch">
+          <attribute name="_id" unique-id="true" id="cxlonoa0"/>
+          <attribute name="description" searchable="true" title="Beschreibung" id="cxlonoa1"/>
+          <attribute name="yes" id="cxlonoa2"/>
+          <attribute name="no" id="cxlonoa3"/>
+        </schema>
+      </json-datasource>
       <json-datasource id="dynamic_lookup_ds" id-attribute="_id" src="{page.state.lookupState}" selection-mode="single" pre-load="false">
         <schema id="e2k3q">
           <!-- <attribute name="*" unique-id="true" id="mwe_m"/> -->
@@ -3175,6 +3191,36 @@
                 </list-item>
               </data-list>
             </box>
+            <box hidden="{!page.state.cxLoTab}" direction="column" padding-top="1" padding-start="0.5" id="cxlobox">
+              <label label="{page.state.cxLoInfo}" wrap="true" id="cxloinfo"/>
+              <button-group padding-top="0.5" padding-bottom="0.5" id="cxlobg">
+                <button label="Mark as Yes" kind="secondary" on-click="cxLoMark" on-click-arg="YES" disabled="{page.state.cxLoBusy}" id="cxlomy"/>
+                <button label="Mark as No" kind="secondary" on-click="cxLoMark" on-click-arg="NO" disabled="{page.state.cxLoBusy}" id="cxlomn"/>
+                <button label="Save and refresh" kind="primary" on-click="cxLoSave" disabled="{page.state.cxLoBusy}" id="cxlosv"/>
+              </button-group>
+              <table hidden="{page.state.cxLoTab != 'YES'}" datasource="cx_lo_yes_ds" has-batch-action-toolbar="false" can-search="true" can-filter="false" can-sort="true" can-reorder-columns="false" has-column-config="false" rows-per-page="20" display-row-count="true" fill-parent="true" use-radio-button-single-select="false" id="cxloyestbl">
+                <table-column name="description" label="Beschreibung" id="cxloyesc1">
+                  <label label="{item.description}" wrap="true" id="cxloyesl1"/>
+                </table-column>
+                <table-column name="yes" label="Ja" width="90" id="cxloyesc2">
+                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'YES', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxloyesb1"/>
+                </table-column>
+                <table-column name="no" label="Nein" width="90" id="cxloyesc3">
+                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'YES', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxloyesb2"/>
+                </table-column>
+              </table>
+              <table hidden="{page.state.cxLoTab != 'NO'}" datasource="cx_lo_no_ds" has-batch-action-toolbar="false" can-search="true" can-filter="false" can-sort="true" can-reorder-columns="false" has-column-config="false" rows-per-page="20" display-row-count="true" fill-parent="true" use-radio-button-single-select="false" id="cxlonotbl">
+                <table-column name="description" label="Beschreibung" id="cxlonoc1">
+                  <label label="{item.description}" wrap="true" id="cxlonol1"/>
+                </table-column>
+                <table-column name="yes" label="Ja" width="90" id="cxlonoc2">
+                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'NO', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxlonob1"/>
+                </table-column>
+                <table-column name="no" label="Nein" width="90" id="cxlonoc3">
+                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'NO', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxlonob2"/>
+                </table-column>
+              </table>
+              </box>
             <box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1')}" direction="column">
               <label hidden="{!page.state.isOfferingTableState}" label="{page.state.offeringTableActionState ? page.state.tableSection : page.state.addBuilding}" theme="large" id="rjbyq"/>
               <box hidden="{!page.state.isOfferingTableState}" id="zv36v">

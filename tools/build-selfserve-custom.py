@@ -5,6 +5,8 @@ Aenderungen (CXSWANTRAG, Software-Lookup mit Bild):
  2. Dialog cx_sw_img_lookup (Liste mit Bild, Software, Beschreibung)
  3. Bild der gewaehlten Software unter Lookup-Feldern (item.cxImage, gesetzt von AppCustomizations.js)
  4. Lizenzliste fuer den Reiter "Bereits zugeordnete Lizenzen" (cx_lic_ds, sichtbar wenn page.state.cxShowLic)
+ 5. CXLICOFF: Tabellen fuer die Reiter "Marked as Yes or unworked" / "Marked as No" mit Mehrfachauswahl,
+    Ja/Nein je Zeile und den Buttons Mark as Yes / Mark as No / Save and refresh (sichtbar wenn page.state.cxLoTab)
 Die Logik steckt in apps/SELFSERVE/custom/AppCustomizations.js.
 Aufruf: python3 tools/build-selfserve-custom.py"""
 src = 'apps/SELFSERVE/original/app.xml'
@@ -71,5 +73,44 @@ LICBOX = '''<box hidden="{!page.state.cxShowLic}" direction="column" padding-top
             </box>
             '''
 once('<box border="false" id="bv2k3" ', LICBOX + '<box border="false" id="bv2k3" ')
+
+LODS = ''
+for t in ('yes', 'no'):
+    LODS += """<json-datasource id="cx_lo_%(t)s_ds" id-attribute="_id" src="{page.state.cxLo_%(t)s}" selection-mode="multiple" pre-load="false">
+        <schema id="cxlo%(t)ssch">
+          <attribute name="_id" unique-id="true" id="cxlo%(t)sa0"/>
+          <attribute name="description" searchable="true" title="Beschreibung" id="cxlo%(t)sa1"/>
+          <attribute name="yes" id="cxlo%(t)sa2"/>
+          <attribute name="no" id="cxlo%(t)sa3"/>
+        </schema>
+      </json-datasource>
+      """ % {'t': t}
+once('<json-datasource id="dynamic_lookup_ds" ', LODS + '<json-datasource id="dynamic_lookup_ds" ')
+
+def lotable(t):
+    T = t.upper()
+    return """<table hidden="{page.state.cxLoTab != '%(T)s'}" datasource="cx_lo_%(t)s_ds" has-batch-action-toolbar="false" can-search="true" can-filter="false" can-sort="true" can-reorder-columns="false" has-column-config="false" rows-per-page="20" display-row-count="true" fill-parent="true" use-radio-button-single-select="false" id="cxlo%(t)stbl">
+                <table-column name="description" label="Beschreibung" id="cxlo%(t)sc1">
+                  <label label="{item.description}" wrap="true" id="cxlo%(t)sl1"/>
+                </table-column>
+                <table-column name="yes" label="Ja" width="90" id="cxlo%(t)sc2">
+                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': '%(T)s', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxlo%(t)sb1"/>
+                </table-column>
+                <table-column name="no" label="Nein" width="90" id="cxlo%(t)sc3">
+                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': '%(T)s', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxlo%(t)sb2"/>
+                </table-column>
+              </table>
+              """ % {'t': t, 'T': T}
+
+LOBOX = """<box hidden="{!page.state.cxLoTab}" direction="column" padding-top="1" padding-start="0.5" id="cxlobox">
+              <label label="{page.state.cxLoInfo}" wrap="true" id="cxloinfo"/>
+              <button-group padding-top="0.5" padding-bottom="0.5" id="cxlobg">
+                <button label="Mark as Yes" kind="secondary" on-click="cxLoMark" on-click-arg="YES" disabled="{page.state.cxLoBusy}" id="cxlomy"/>
+                <button label="Mark as No" kind="secondary" on-click="cxLoMark" on-click-arg="NO" disabled="{page.state.cxLoBusy}" id="cxlomn"/>
+                <button label="Save and refresh" kind="primary" on-click="cxLoSave" disabled="{page.state.cxLoBusy}" id="cxlosv"/>
+              </button-group>
+              """ + lotable('yes') + lotable('no') + """</box>
+            """
+once('<box border="false" id="bv2k3" ', LOBOX + '<box border="false" id="bv2k3" ')
 open(out, 'w', encoding='utf-8').write(x)
 print('geschrieben:', out)

@@ -6,6 +6,8 @@
 // Alle anderen Lookups laufen unveraendert ueber OfferingController.bindLookupData.
 // Reiter "Bereits zugeordnete Lizenzen": Liste aus Script CXSWLICENSES fuer die Person aus "Beantragt fuer".
 // Statictexts der Angebote (rich-text-viewer emrvd) ohne weisse Box und ohne Mindesthoehe 150px (CSS unten).
+// CXLICOFF: Reiter "Marked as Yes or unworked"/"Marked as No" zeigen Tabellen aus Script CXLICOFFAPI (Entwurfs-SR page.state.ticketID),
+// mit Mehrfachauswahl, Ja/Nein je Zeile, Mark as Yes/No und Save and refresh. Absenden wie bisher ueber CXLICOFFSRCHANGES.
 // Zwei Spalten fuer die Angebotsfelder ab 1056px (CSS aus two-columns.css, versteckte Felder bekommen cx-empty).
 
 // Bedingte Felder: Zielfeld nur sichtbar und Pflicht, wenn das Bedingungsfeld den Wert hat.
@@ -102,6 +104,9 @@ class AppCustomizations {
       };
     });
     ctrl.cxSelectSoftware = sw => self.cxSelectSoftware(page, sw);
+    ctrl.cxLoSetRow = arg => self.cxLoRun(page, 'set', { table: arg.table, id: String(arg.id), field: arg.field, value: arg.value ? '1' : '0' });
+    ctrl.cxLoMark = field => self.cxLoMark(page, field);
+    ctrl.cxLoSave = () => self.cxLoRun(page, 'save', {});
     ctrl.cxCloseSoftwareLookup = () => self.cxCloseSoftwareLookup(page);
     ctrl.cxPatched = true;
   }
@@ -109,6 +114,10 @@ class AppCustomizations {
   async cxTabChanged(page, index) {
     const tabs = page.datasources.dynamicTabDS ? page.datasources.dynamicTabDS.getItems() : [];
     const tab = tabs.find(t => t.index === index - 1);
+    const label = (tab && tab.label) || '';
+    const lo = /^Marked as Yes/i.test(label) ? 'YES' : (/^Marked as No/i.test(label) ? 'NO' : '');
+    page.state.cxLoTab = lo;
+    if (lo) this.cxLoRun(page, 'load', {}).catch(err => console.log('CXLICOFFAPI', err));
     const show = !!(tab && /zugeordnete Lizenzen/i.test(tab.label || ''));
     page.state.cxShowLic = show;
     if (!show) return;
@@ -124,6 +133,48 @@ class AppCustomizations {
     await page.datasources.cx_lic_ds.load({ src: list, noCache: true });
     page.state.cxLicCount = list.length;
     if (!list.length) page.state.cxLicTitle = 'Für ' + pid + ' sind keine Lizenzen zugeordnet.';
+  }
+
+  // ---- CXLICOFF
+  async cxLoRun(page, action, params) {
+    const ticketid = page.state.ticketID;
+    if (!ticketid) { page.state.cxLoInfo = 'Der Antrag wird noch angelegt, bitte kurz warten.'; return; }
+    page.state.cxLoBusy = true;
+    try {
+      const body = Object.assign({ action, ticketid: String(ticketid) }, params);
+      const res = await this.app.client.restclient.post('script/CXLICOFFAPI', { body });
+      if (!res || !res.ok) {
+        page.state.cxLoInfo = 'Fehler: ' + ((res && res.error) || 'keine Antwort');
+        return res;
+      }
+      await this.cxLoShow(page, res.state);
+      if (action === 'save') this.app.toast('Gespeichert, ' + (res.moved || 0) + ' Zeilen verschoben.', 'success');
+      return res;
+    } finally {
+      page.state.cxLoBusy = false;
+    }
+  }
+
+  async cxLoShow(page, state) {
+    const map = r => ({ _id: r.id, description: r.description, yes: !!r.yes, no: !!r.no });
+    const yes = ((state && state.yes) || []).map(map);
+    const no = ((state && state.no) || []).map(map);
+    page.state.cxLo_yes = yes;
+    page.state.cxLo_no = no;
+    await page.datasources.cx_lo_yes_ds.load({ src: yes, noCache: true });
+    await page.datasources.cx_lo_no_ds.load({ src: no, noCache: true });
+    const n = page.state.cxLoTab === 'NO' ? no.length : yes.length;
+    page.state.cxLoInfo = n + ' Einträge. Zeilen markieren und „Mark as Yes“ oder „Mark as No“ wählen, oder Ja/Nein je Zeile setzen. „Save and refresh“ sortiert die Zeilen in die passenden Reiter.';
+  }
+
+  async cxLoMark(page, field) {
+    const table = page.state.cxLoTab;
+    const ds = table === 'NO' ? page.datasources.cx_lo_no_ds : page.datasources.cx_lo_yes_ds;
+    const sel = (ds.getSelectedItems ? ds.getSelectedItems() : []) || [];
+    if (!sel.length) { this.app.toast('Bitte zuerst Zeilen markieren.', 'warning'); return; }
+    const res = await this.cxLoRun(page, 'mark', { table, ids: sel.map(i => i._id).join(','), field });
+    try { ds.clearSelections && ds.clearSelections(); } catch (e) {}
+    return res;
   }
 
   cxApplyRules(page) {
