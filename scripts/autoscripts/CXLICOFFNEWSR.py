@@ -26,5 +26,8 @@ while dataMbo:
   else:
     add(yesSet,dataMbo,ticketid)
   dataMbo = dataSet.moveNext()
-yesSet.save() #needs to be saved so data validation in further scripts work correctly
-noSet.save()
+# 2026-12-03: kein eigenes save() mehr. In Self Serve (CDUIDRAFTCR) speicherte das die SR vorzeitig,
+# die SR bekam dann keinen Warenkorb (PMSCCRID leer) und das Absenden scheiterte mit "cr is null".
+# Die Zeilen werden mit der Entwurfs-SR in derselben Transaktion gespeichert.
+#yesSet.save() #needs to be saved so data validation in further scripts work correctly
+#noSet.save()

@@ -3193,7 +3193,7 @@
             </box>
             <box hidden="{!page.state.cxLoTab}" direction="column" padding-top="1" padding-start="0.5" id="cxlobox">
               <label label="{page.state.cxLoInfo}" wrap="true" id="cxloinfo"/>
-              <button-group padding-top="0.5" padding-bottom="0.5" id="cxlobg">
+              <button-group align="start" id="cxlobg">
                 <button label="Mark as Yes" kind="secondary" on-click="cxLoMark" on-click-arg="YES" disabled="{page.state.cxLoBusy}" id="cxlomy"/>
                 <button label="Mark as No" kind="secondary" on-click="cxLoMark" on-click-arg="NO" disabled="{page.state.cxLoBusy}" id="cxlomn"/>
                 <button label="Save and refresh" kind="primary" on-click="cxLoSave" disabled="{page.state.cxLoBusy}" id="cxlosv"/>
@@ -3203,10 +3203,10 @@
                   <label label="{item.description}" wrap="true" id="cxloyesl1"/>
                 </table-column>
                 <table-column name="yes" label="Ja" width="90" id="cxloyesc2">
-                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'YES', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxloyesb1"/>
+                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" on-click="cxLoSetRow" on-click-arg="{{'table': 'YES', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxloyesb1"/>
                 </table-column>
                 <table-column name="no" label="Nein" width="90" id="cxloyesc3">
-                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'YES', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxloyesb2"/>
+                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" on-click="cxLoSetRow" on-click-arg="{{'table': 'YES', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxloyesb2"/>
                 </table-column>
               </table>
               <table hidden="{page.state.cxLoTab != 'NO'}" datasource="cx_lo_no_ds" has-batch-action-toolbar="false" can-search="true" can-filter="false" can-sort="true" can-reorder-columns="false" has-column-config="false" rows-per-page="20" display-row-count="true" fill-parent="true" use-radio-button-single-select="false" id="cxlonotbl">
@@ -3214,10 +3214,10 @@
                   <label label="{item.description}" wrap="true" id="cxlonol1"/>
                 </table-column>
                 <table-column name="yes" label="Ja" width="90" id="cxlonoc2">
-                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'NO', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxlonob1"/>
+                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" on-click="cxLoSetRow" on-click-arg="{{'table': 'NO', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxlonob1"/>
                 </table-column>
                 <table-column name="no" label="Nein" width="90" id="cxlonoc3">
-                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': 'NO', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxlonob2"/>
+                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" on-click="cxLoSetRow" on-click-arg="{{'table': 'NO', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxlonob2"/>
                 </table-column>
               </table>
               </box>

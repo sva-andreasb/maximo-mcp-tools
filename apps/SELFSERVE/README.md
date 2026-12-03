@@ -68,3 +68,14 @@ nach No unsichtbar). Revision 5 (2026-12-02 14:31 UTC).
 - `cxStartEmptyMarker` (MutationObserver, 150 ms entprellt) markiert Feld-Container (`q9p4w[n]`) ohne sichtbaren Inhalt mit `cx-empty`, damit ausgeblendete Felder keine Lücken in der Spalte lassen.
 - Stolperfalle: `cx-empty` darf **nicht** `display:none` setzen. Sonst gilt der Container dauerhaft als leer und ein bedingt eingeblendetes Feld (Anpassung 4) erscheint nie wieder. Deshalb wird er nur auf Breite/Höhe 0 zusammengeschoben, und die Sichtbarkeitsprüfung schaut nur auf Vorfahren bis zum Container.
 - Test: `tests/selfserve/diag-cxswantrag-update.js Yes No` (Systemfeld vorher unsichtbar, bei Yes sichtbar, bei No wieder unsichtbar).
+
+## Anpassung 6: CXLICOFF-Tabellen mit Mehrfachauswahl (2026-12-03)
+
+- In den Reitern „Marked as Yes or unworked“ und „Marked as No“ (erkannt am Reiter-Label) erscheint `cxlobox`:
+  Hinweistext, Buttons „Mark as Yes“, „Mark as No“, „Save and refresh“ und je Reiter eine Tabelle
+  (`cx_lo_yes_ds` / `cx_lo_no_ds`, `selection-mode="multiple"`, Suche, 20 Zeilen je Seite, Ja/Nein-Button je Zeile).
+- Daten und Aktionen über Script `CXLICOFFAPI` (POST mit JSON-Body `action`, `ticketid`, …). Die Ticket-ID kommt aus
+  `page.state.ticketID` (setzt Self Serve nach CDUIDRAFTCR).
+- Controller-Methoden `cxLoSetRow`, `cxLoMark`, `cxLoSave` werden in `cxPatch` am OfferingController ergänzt.
+- Stolperfalle beim Bauen: `button-group` kennt kein `padding-top` (Build bricht ab). Unbekannte Attribute meldet das
+  Build-Log als `[ERROR]: The property … is not defined in the registry`.

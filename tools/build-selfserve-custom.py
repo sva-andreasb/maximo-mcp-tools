@@ -94,17 +94,17 @@ def lotable(t):
                   <label label="{item.description}" wrap="true" id="cxlo%(t)sl1"/>
                 </table-column>
                 <table-column name="yes" label="Ja" width="90" id="cxlo%(t)sc2">
-                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': '%(T)s', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxlo%(t)sb1"/>
+                  <button label="Ja" kind="{item.yes ? 'primary' : 'tertiary'}" on-click="cxLoSetRow" on-click-arg="{{'table': '%(T)s', 'id': item._id, 'field': 'YES', 'value': !item.yes}}" id="cxlo%(t)sb1"/>
                 </table-column>
                 <table-column name="no" label="Nein" width="90" id="cxlo%(t)sc3">
-                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" size="small" on-click="cxLoSetRow" on-click-arg="{{'table': '%(T)s', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxlo%(t)sb2"/>
+                  <button label="Nein" kind="{item.no ? 'primary' : 'tertiary'}" on-click="cxLoSetRow" on-click-arg="{{'table': '%(T)s', 'id': item._id, 'field': 'NO', 'value': !item.no}}" id="cxlo%(t)sb2"/>
                 </table-column>
               </table>
               """ % {'t': t, 'T': T}
 
 LOBOX = """<box hidden="{!page.state.cxLoTab}" direction="column" padding-top="1" padding-start="0.5" id="cxlobox">
               <label label="{page.state.cxLoInfo}" wrap="true" id="cxloinfo"/>
-              <button-group padding-top="0.5" padding-bottom="0.5" id="cxlobg">
+              <button-group align="start" id="cxlobg">
                 <button label="Mark as Yes" kind="secondary" on-click="cxLoMark" on-click-arg="YES" disabled="{page.state.cxLoBusy}" id="cxlomy"/>
                 <button label="Mark as No" kind="secondary" on-click="cxLoMark" on-click-arg="NO" disabled="{page.state.cxLoBusy}" id="cxlomn"/>
                 <button label="Save and refresh" kind="primary" on-click="cxLoSave" disabled="{page.state.cxLoBusy}" id="cxlosv"/>

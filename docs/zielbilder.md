@@ -101,6 +101,9 @@ also entweder Demo-Einträge für die Person von `claudeai` anlegen oder als WIL
 
 **Offen:** Wird die Delegation (dritte Tabelle CXLICOFF_DELE) im Demo gebraucht?
 
+**Umgesetzt (2026-12-03):** Tabellen mit Mehrfachauswahl und den drei Buttons als Self-Serve-Anpassung, Auswertung über
+`OFFSUBMITSCRIPT` (Self Serve ruft das ADDTOCARTSCRIPT nicht auf). Details: `offers/CXLICOFF/README.md`.
+
 ## CXFEA – Erstattungen und Auslagen
 
 **Zweck:** Auslagen mit Positionen und Belegen erfassen, Summe berechnen, Genehmigung durch Vorgesetzte.
@@ -117,6 +120,8 @@ also entweder Demo-Einträge für die Person von `claudeai` anlegen oder als WIL
 - Absenden erzeugt SR mit HTML-Tabelle der Positionen in der Beschreibung.
 
 **Abnahme:** Testfälle 1 bis 5 aus dem Soll-Ablauf, zusätzlich „Summe aktualisiert sich nach Änderung einer Position“.
+
+**Hinweis (2026-12-03):** Self Serve ruft ADDTOCARTSCRIPT nicht auf, CXOFFFEA_SUBMIT muss zusätzlich als `OFFSUBMITSCRIPT` eingetragen werden.
 
 **Entschieden (2026-11-30):** automatische Berechnung statt Button. **Offen:** Kommen in Self Serve hochgeladene Anhänge
 schon vor dem AddToCart am SR an (sonst schlägt die Anhang-Prüfung immer fehl)?
