@@ -40,7 +40,7 @@ Sonderbehandlung gibt es nur für IBM-Dialoge `IEMSWD_MULTI_ASSET` und `IEMSWD_M
   CXLICOFF (Massenaktion mit Zeilenauswahl, Save and Refresh) braucht deshalb eine Anpassung der Self-Serve-App.
 - **CXJUMP** geht ohne MAF: `statictext` mit HTML-Link, Ziel-App als Parameter.
 - **CXSWANTRAG**: Bilder im Lookup brauchen eine MAF-Anpassung; der Rest (Specs, Domain-Lookup) geht mit dem Dialog.
-- **CXFEA**: automatische Summe über Attribut-Launch-Points funktioniert, weil jede Änderung an den Server geht.
+- **CXFEA**: umgesetzt über Dialog `CXFEASS` und eine App-Anpassung für die Positionen (Details `offers/CXFEA/README.md`). Die geplante Summe über Launch Points war nicht nötig.
 - `helpgrid` (Hinweistexte) wird ignoriert: durch `statictext` ersetzen.
 
 ## `<section label>` im ersten Reiter (belegt 2026-11-30, CXSWANTRAG)
@@ -65,3 +65,13 @@ Solche Sections entfernen.
 
 Im aktuellen PMSCOFFER-Export melden `BuildingAccess`, `IEMSWD_MULTI_ASSET` und `IEMSWD_MULTI_SW` zwei Labels im ersten
 Reiter (IBM-Dialoge, hier nicht verwendet; die Regel ist für sie nicht geprüft).
+
+## Spec-Felder, Rich Text und Summen (belegt 2026-12-04, CXFEA)
+- `sctextbox dataattribute=X` wird als `PMSCCRSPEC.<x kleingeschrieben>` abgebildet. Der Server liefert die Specs je nach Typ
+  als `alnvalue1..`, `datevalue1`. Ein Datumsfeld mit `ALNVALUE2` als Slot zeigt falsche Werte, es muss `DATEVALUE1` sein.
+- `richtexteditor` wird nicht gerendert, `multilinetextbox` geht. `table`, `tabledetails`, `pushbutton` gehen nicht.
+- Der Client überschreibt Serverwerte der Angebotsfelder beim Ändern und Absenden. Berechnete Felder muss die App-Anpassung selbst setzen.
+- Datumsfeld: Carbon-DatePicker mit Format `n/j/y`. Tippen wird nicht richtig übernommen, der gewählte Tag wird falsch angezeigt
+  (1. Dezember 2026 als `1/26/12`), an den Server geht `12/1/26`.
+- Fehler aus dem `OFFSUBMITSCRIPT` (`OUTLOG` = `rc` + Meldung) erscheinen als `CTGRC2515E – … failed with the following error: …`.
+  Danach kann die Entwurfs-SR weg sein (ein zweites Absenden meldet `there is no Service Request to be submitted`), Ursache offen.

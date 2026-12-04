@@ -1,0 +1,32 @@
+// Diagnose: Datumsfeld von CXFEA (flatpickr-Konfiguration, Format, Validierung)
+const { chromium } = require('playwright');
+const url = process.env.SELFSERVE_URL;
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1100 } });
+  await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await p.getByPlaceholder(/username/i).fill(process.env.MAXIMO_SS_USER); await p.getByPlaceholder(/password/i).fill(process.env.MAXIMO_SS_PASSWORD);
+  await p.getByRole('button', { name: /log in/i }).click();
+  await p.waitForURL(/selfserve/, { timeout: 120000 }); await p.waitForTimeout(8000);
+  const s = p.getByPlaceholder('Search').last(); await s.fill('CXFEA'); await s.press('Enter');
+  await p.waitForURL(/_p=search/, { timeout: 60000 }); await p.waitForTimeout(10000);
+  await p.locator('[class*="tile"], [class*="card"], [role="listitem"], li').filter({ hasText: /Refund and Expenses/ }).last().click();
+  await p.waitForTimeout(20000);
+  p.on('request', r => { if (/CDUICRUPDATE/.test(r.url()) && r.method()==='POST') { const d = r.postData()||''; const m = d.match(/"datevalue":"[^"]*"/g); console.log('  REQ datevalue:', JSON.stringify(m)); } });
+  p.on('response', async r => { if (/CDUICRUPDATE/.test(r.url()) && r.request().method()==='POST') { const t = await r.text().catch(()=>''); console.log('  RES datevalue:', JSON.stringify(t.match(/"datevalue":"[^"]*"/g))); } });
+  const dt = p.getByPlaceholder('M/D/YY').first();
+  console.log('cfg', JSON.stringify(await dt.evaluate(el => { const fp = el._flatpickr; return fp ? { fmt: fp.config.dateFormat, alt: fp.config.altInput, locale: fp.l10n && fp.l10n.firstDayOfWeek, inputs: document.querySelectorAll('.cds--date-picker input').length, attrs: [...el.attributes].map(a => a.name + '=' + a.value) } : { nofp: true, attrs: [...el.attributes].map(a => a.name + '=' + a.value) }; })));
+  const info = async t => console.log(t, JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.flatpickr-calendar')].map(c => ({ cls: c.className.replace(/cds--date-picker__calendar/, 'cal'), h: Math.round(c.getBoundingClientRect().height) })))));
+  await dt.click(); await dt.evaluate(el => el._flatpickr.open()); await p.waitForTimeout(1500); await info('nach open()');
+  await p.screenshot({ path: 'snapshots/selfserve/2026-12-04/cxfea-flow/diag-date-open.png', fullPage: true });
+  const day = p.locator('.flatpickr-calendar.open .flatpickr-day[aria-label="December 1, 2026"]');
+  console.log('Tag sichtbar:', await day.count());
+  await day.click({ timeout: 5000 }).catch(e => console.log('Klick fehlgeschlagen', String(e).slice(0, 120)));
+  await p.waitForTimeout(3000);
+  console.log('Wert', JSON.stringify(await dt.inputValue()), 'invalid=', await dt.getAttribute('data-invalid'), 'submitDisabled=', await p.getByRole('button', { name: /^Submit$/ }).isDisabled());
+  await p.screenshot({ path: 'snapshots/selfserve/2026-12-04/cxfea-flow/diag-date-open.png', fullPage: true });
+  await days.first().click({ force: true, timeout: 5000 }).catch(e => console.log('force-click fehlgeschlagen', String(e).slice(0, 150)));
+  await p.waitForTimeout(3000);
+  console.log('Wert', JSON.stringify(await dt.inputValue()), 'invalid=', await dt.getAttribute('data-invalid'));
+  await p.screenshot({ path: 'snapshots/selfserve/2026-12-04/cxfea-flow/diag-date.png', fullPage: true });
+  await b.close();
+})();

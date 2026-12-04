@@ -79,3 +79,19 @@ nach No unsichtbar). Revision 5 (2026-12-02 14:31 UTC).
 - Controller-Methoden `cxLoSetRow`, `cxLoMark`, `cxLoSave` werden in `cxPatch` am OfferingController ergänzt.
 - Stolperfalle beim Bauen: `button-group` kennt kein `padding-top` (Build bricht ab). Unbekannte Attribute meldet das
   Build-Log als `[ERROR]: The property … is not defined in the registry`.
+
+## Anpassung 7: CXFEA-Positionsliste (2026-12-04, Revision 13)
+
+- Wenn `page.state.itemnum == 'CXFEA'` und eine `page.state.ticketID` da ist, erscheint `cxfeabox` (Datasource `cx_fea_ds`):
+  je Position Beschreibung, Anzahl, Brutto-Preis, Summe (nur Anzeige) und „Löschen“, darunter „Position hinzufügen“ und
+  „Gesamtbetrag EUR (brutto): …“. Der Start prüft per Intervall (`cxFeaStart`).
+- Daten und Aktionen über Script `CXFEAAPI` (POST mit JSON-Body `action` = `load`, `add`, `set`, `delete`, `ticketid`, …).
+  Controller-Funktionen in `AppCustomizations.js`: `cxFeaStart`, `cxFeaRun`, `cxFeaShow`, `cxFeaChange`, `cxFeaAdd`, `cxFeaDelete`.
+- Der Client schickt die Angebotsfelder bei Änderung und Absenden zurück und überschreibt Serverwerte. Deshalb setzt die
+  Anpassung `CXFEA_GESAMTBRUTTO` und `CXFEA_GERMANBRUTTO` aus der Antwort von `CXFEAAPI` selbst und blendet das Feld
+  `CXFEA_GESAMTBRUTTO` aus (`hiddenModel`).
+- Quelle: `tools/build-selfserve-custom.py` (Abschnitt 6) erzeugt `custom/app.xml`, die Logik steht in `custom/AppCustomizations.js`.
+- Veröffentlichen: `tools/appconfig/publish.js` (braucht `<statedir>/ac-state.json`, legt sie bei vorhandenem Verzeichnis selbst an).
+  Dessen Schlussmeldung `BUILD_FAILURE_ERROR` kann veraltet sein. Maßgeblich: neue Revision in `MAFAPPDATA` und
+  `node tools/appconfig/buildlog.js <statedir> [APP]` (lädt das Build-Log-ZIP).
+- Test: `node tests/selfserve/cxfea-flow.js`, Details in `offers/CXFEA/README.md`.

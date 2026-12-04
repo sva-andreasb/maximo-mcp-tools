@@ -7,6 +7,8 @@ Aenderungen (CXSWANTRAG, Software-Lookup mit Bild):
  4. Lizenzliste fuer den Reiter "Bereits zugeordnete Lizenzen" (cx_lic_ds, sichtbar wenn page.state.cxShowLic)
  5. CXLICOFF: Tabellen fuer die Reiter "Marked as Yes or unworked" / "Marked as No" mit Mehrfachauswahl,
     Ja/Nein je Zeile und den Buttons Mark as Yes / Mark as No / Save and refresh (sichtbar wenn page.state.cxLoTab)
+ 6. CXFEA: editierbare Positionsliste (AMOUNT, DESCRIPTION, PRICE, Zeile hinzufuegen/loeschen, Summe) unter den
+    Angebotsfeldern, sichtbar wenn page.state.cxFeaOn (Angebot CXFEA, Daten: Script CXFEAAPI)
 Die Logik steckt in apps/SELFSERVE/custom/AppCustomizations.js.
 Aufruf: python3 tools/build-selfserve-custom.py"""
 src = 'apps/SELFSERVE/original/app.xml'
@@ -112,5 +114,44 @@ LOBOX = """<box hidden="{!page.state.cxLoTab}" direction="column" padding-top="1
               """ + lotable('yes') + lotable('no') + """</box>
             """
 once('<box border="false" id="bv2k3" ', LOBOX + '<box border="false" id="bv2k3" ')
+
+FEADS = """<json-datasource id="cx_fea_ds" id-attribute="_id" src="{page.state.cxFeaRows}" selection-mode="none" pre-load="false">
+        <schema id="cxfeasch">
+          <attribute name="_id" unique-id="true" id="cxfeaa0"/>
+          <attribute name="description" id="cxfeaa1"/>
+          <attribute name="amount" id="cxfeaa2"/>
+          <attribute name="price" id="cxfeaa3"/>
+          <attribute name="sum" id="cxfeaa4"/>
+        </schema>
+      </json-datasource>
+      """
+once('<json-datasource id="dynamic_lookup_ds" ', FEADS + '<json-datasource id="dynamic_lookup_ds" ')
+
+def feafield(name, label, width, inner):
+    return """<adaptive-column id="cxfeac_%s" small-width="100" medium-width="100" large-width="%d" xlarge-width="%d">
+                      %s
+                    </adaptive-column>
+                    """ % (name, width, width, inner)
+
+FEABOX = """<box hidden="{!page.state.cxFeaOn}" direction="column" padding-top="1" padding-start="0.5" id="cxfeabox">
+              <label label="Positionen" theme="header-x-small" id="cxfeahd"/>
+              <label label="{page.state.cxFeaInfo}" wrap="true" id="cxfeainfo"/>
+              <repeat datasource="cx_fea_ds" id="cxfearep">
+                <component slot="item" id="cxfeacmp">
+                  <adaptive-row id="cxfeaar">
+                    """ + feafield('desc', 'Beschreibung', 40, """<smart-input label="Beschreibung" value="{item.description}" on-change="cxFeaChange" on-change-arg="{{'id': item._id, 'field': 'description', 'evt': event}}" id="cxfeain1"/>""") \
+                        + feafield('amount', 'Anzahl', 15, """<smart-input label="Anzahl" value="{item.amount}" on-change="cxFeaChange" on-change-arg="{{'id': item._id, 'field': 'amount', 'evt': event}}" id="cxfeain2"/>""") \
+                        + feafield('price', 'Preis', 20, """<smart-input label="Brutto-Preis EUR" value="{item.price}" on-change="cxFeaChange" on-change-arg="{{'id': item._id, 'field': 'price', 'evt': event}}" id="cxfeain3"/>""") \
+                        + feafield('sum', 'Summe', 15, """<smart-input label="Summe EUR" value="{item.sum}" readonly="true" id="cxfeain4"/>""") \
+                        + feafield('del', 'Loeschen', 10, """<button label="Löschen" kind="tertiary" on-click="cxFeaDelete" on-click-arg="{item._id}" disabled="{page.state.cxFeaBusy}" id="cxfeadel"/>""") + """</adaptive-row>
+                </component>
+              </repeat>
+              <button-group align="start" id="cxfeabg">
+                <button label="Position hinzufügen" kind="secondary" on-click="cxFeaAdd" disabled="{page.state.cxFeaBusy}" id="cxfeaadd"/>
+              </button-group>
+              <label label="Gesamtbetrag EUR (brutto): {page.state.cxFeaTotal}" theme="header-x-small" id="cxfeatot"/>
+            </box>
+            """
+once('<box border="false" id="bv2k3" ', FEABOX + '<box border="false" id="bv2k3" ')
 open(out, 'w', encoding='utf-8').write(x)
 print('geschrieben:', out)

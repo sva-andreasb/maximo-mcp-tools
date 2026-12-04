@@ -2969,6 +2969,15 @@
           <attribute name="no" id="cxlonoa3"/>
         </schema>
       </json-datasource>
+      <json-datasource id="cx_fea_ds" id-attribute="_id" src="{page.state.cxFeaRows}" selection-mode="none" pre-load="false">
+        <schema id="cxfeasch">
+          <attribute name="_id" unique-id="true" id="cxfeaa0"/>
+          <attribute name="description" id="cxfeaa1"/>
+          <attribute name="amount" id="cxfeaa2"/>
+          <attribute name="price" id="cxfeaa3"/>
+          <attribute name="sum" id="cxfeaa4"/>
+        </schema>
+      </json-datasource>
       <json-datasource id="dynamic_lookup_ds" id-attribute="_id" src="{page.state.lookupState}" selection-mode="single" pre-load="false">
         <schema id="e2k3q">
           <!-- <attribute name="*" unique-id="true" id="mwe_m"/> -->
@@ -3221,6 +3230,35 @@
                 </table-column>
               </table>
               </box>
+            <box hidden="{!page.state.cxFeaOn}" direction="column" padding-top="1" padding-start="0.5" id="cxfeabox">
+              <label label="Positionen" theme="header-x-small" id="cxfeahd"/>
+              <label label="{page.state.cxFeaInfo}" wrap="true" id="cxfeainfo"/>
+              <repeat datasource="cx_fea_ds" id="cxfearep">
+                <component slot="item" id="cxfeacmp">
+                  <adaptive-row id="cxfeaar">
+                    <adaptive-column id="cxfeac_desc" small-width="100" medium-width="100" large-width="40" xlarge-width="40">
+                      <smart-input label="Beschreibung" value="{item.description}" on-change="cxFeaChange" on-change-arg="{{'id': item._id, 'field': 'description', 'evt': event}}" id="cxfeain1"/>
+                    </adaptive-column>
+                    <adaptive-column id="cxfeac_amount" small-width="100" medium-width="100" large-width="15" xlarge-width="15">
+                      <smart-input label="Anzahl" value="{item.amount}" on-change="cxFeaChange" on-change-arg="{{'id': item._id, 'field': 'amount', 'evt': event}}" id="cxfeain2"/>
+                    </adaptive-column>
+                    <adaptive-column id="cxfeac_price" small-width="100" medium-width="100" large-width="20" xlarge-width="20">
+                      <smart-input label="Brutto-Preis EUR" value="{item.price}" on-change="cxFeaChange" on-change-arg="{{'id': item._id, 'field': 'price', 'evt': event}}" id="cxfeain3"/>
+                    </adaptive-column>
+                    <adaptive-column id="cxfeac_sum" small-width="100" medium-width="100" large-width="15" xlarge-width="15">
+                      <smart-input label="Summe EUR" value="{item.sum}" readonly="true" id="cxfeain4"/>
+                    </adaptive-column>
+                    <adaptive-column id="cxfeac_del" small-width="100" medium-width="100" large-width="10" xlarge-width="10">
+                      <button label="Löschen" kind="tertiary" on-click="cxFeaDelete" on-click-arg="{item._id}" disabled="{page.state.cxFeaBusy}" id="cxfeadel"/>
+                    </adaptive-column>
+                    </adaptive-row>
+                </component>
+              </repeat>
+              <button-group align="start" id="cxfeabg">
+                <button label="Position hinzufügen" kind="secondary" on-click="cxFeaAdd" disabled="{page.state.cxFeaBusy}" id="cxfeaadd"/>
+              </button-group>
+              <label label="Gesamtbetrag EUR (brutto): {page.state.cxFeaTotal}" theme="header-x-small" id="cxfeatot"/>
+            </box>
             <box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1')}" direction="column">
               <label hidden="{!page.state.isOfferingTableState}" label="{page.state.offeringTableActionState ? page.state.tableSection : page.state.addBuilding}" theme="large" id="rjbyq"/>
               <box hidden="{!page.state.isOfferingTableState}" id="zv36v">

@@ -8,6 +8,7 @@
 // Statictexts der Angebote (rich-text-viewer emrvd) ohne weisse Box und ohne Mindesthoehe 150px (CSS unten).
 // CXLICOFF: Reiter "Marked as Yes or unworked"/"Marked as No" zeigen Tabellen aus Script CXLICOFFAPI (Entwurfs-SR page.state.ticketID),
 // mit Mehrfachauswahl, Ja/Nein je Zeile, Mark as Yes/No und Save and refresh. Absenden wie bisher ueber CXLICOFFSRCHANGES.
+// CXFEA: editierbare Positionsliste (Anzahl, Beschreibung, Preis, Zeile hinzufuegen/loeschen, Summe) aus Script CXFEAAPI.
 // Zwei Spalten fuer die Angebotsfelder ab 1056px (CSS aus two-columns.css, versteckte Felder bekommen cx-empty).
 
 // Bedingte Felder: Zielfeld nur sichtbar und Pflicht, wenn das Bedingungsfeld den Wert hat.
@@ -67,6 +68,7 @@ class AppCustomizations {
       this.cxPatch(page);
       this.cxLoadSoftware(page).catch(e => console.log('CXSWLOOKUPIMG', e));
       [2000, 5000, 10000, 20000].forEach(ms => setTimeout(() => this.cxApplyRules(page), ms));
+      this.cxFeaStart(page);
     }
   }
 
@@ -107,6 +109,9 @@ class AppCustomizations {
     ctrl.cxLoSetRow = arg => self.cxLoRun(page, 'set', { table: arg.table, id: String(arg.id), field: arg.field, value: arg.value ? '1' : '0' });
     ctrl.cxLoMark = field => self.cxLoMark(page, field);
     ctrl.cxLoSave = () => self.cxLoRun(page, 'save', {});
+    ctrl.cxFeaAdd = () => self.cxFeaRun(page, 'add', {});
+    ctrl.cxFeaDelete = id => self.cxFeaRun(page, 'delete', { id: String(id) });
+    ctrl.cxFeaChange = arg => self.cxFeaChange(page, arg);
     ctrl.cxCloseSoftwareLookup = () => self.cxCloseSoftwareLookup(page);
     ctrl.cxPatched = true;
   }
@@ -175,6 +180,71 @@ class AppCustomizations {
     const res = await this.cxLoRun(page, 'mark', { table, ids: sel.map(i => i._id).join(','), field });
     try { ds.clearSelections && ds.clearSelections(); } catch (e) {}
     return res;
+  }
+
+  // ---- CXFEA
+  // Die Positionsliste gilt nur fuer das Angebot CXFEA. Die Entwurfs-SR (page.state.ticketID) entsteht erst nach dem Laden der Seite.
+  cxFeaStart(page) {
+    page.state.cxFeaOn = false;
+    page.state.cxFeaRows = [];
+    page.state.cxFeaTotal = '';
+    if (page.cxFeaTimer) clearInterval(page.cxFeaTimer);
+    let tries = 0;
+    page.cxFeaTimer = setInterval(() => {
+      tries++;
+      const isFea = String(page.state.itemnum || '').toUpperCase() === 'CXFEA';
+      if (isFea && page.state.ticketID) {
+        clearInterval(page.cxFeaTimer);
+        page.state.cxFeaOn = true;
+        this.cxFeaRun(page, 'load', {}).catch(err => console.log('CXFEAAPI', err));
+      } else if (tries > 60) {
+        clearInterval(page.cxFeaTimer);
+      }
+    }, 500);
+  }
+
+  async cxFeaRun(page, action, params) {
+    const ticketid = page.state.ticketID;
+    if (!ticketid) return;
+    page.state.cxFeaBusy = true;
+    try {
+      const body = Object.assign({ action, ticketid: String(ticketid) }, params);
+      const res = await this.app.client.restclient.post('script/CXFEAAPI', { body });
+      if (!res || !res.ok) {
+        page.state.cxFeaInfo = 'Fehler: ' + ((res && res.error) || 'keine Antwort');
+        return res;
+      }
+      page.state.cxFeaInfo = '';
+      await this.cxFeaShow(page, res.state);
+      return res;
+    } finally {
+      page.state.cxFeaBusy = false;
+    }
+  }
+
+  async cxFeaShow(page, state) {
+    const rows = ((state && state.rows) || []).map(r => ({ _id: r.id, description: r.description, amount: r.amount, price: r.price, sum: r.sum }));
+    page.state.cxFeaRows = rows;
+    page.state.cxFeaTotal = (state && state.total) || '0.00';
+    await page.datasources.cx_fea_ds.load({ src: rows, noCache: true });
+    // Summenfelder des Angebots mit dem Serverwert belegen und ausblenden: der Client schickt sie sonst leer zurueck.
+    const meta = page.datasources.offeringAttributesMetadata_ds;
+    if (meta) {
+      meta.getItems().forEach(t => {
+        if (t.name === 'CXFEA_GESAMTBRUTTO') { t.value = (state && state.total) || ''; t.hiddenModel = true; t.requiredModel = false; }
+        if (t.name === 'CXFEA_GERMANBRUTTO') { t.value = (state && state.totalGerman) || ''; }
+      });
+    }
+  }
+
+  // Aenderungen nur senden, wenn sich der Wert wirklich geaendert hat (on-change feuert auch beim Neuladen der Liste).
+  async cxFeaChange(page, arg) {
+    const evt = arg && arg.evt;
+    const raw = evt && evt.target ? evt.target.value : (evt && evt.value);
+    if (raw === undefined || raw === null) return;
+    const row = (page.state.cxFeaRows || []).find(r => String(r._id) === String(arg.id));
+    if (row && String(row[arg.field]) === String(raw)) return;
+    await this.cxFeaRun(page, 'set', { id: String(arg.id), field: arg.field, value: String(raw) });
   }
 
   cxApplyRules(page) {

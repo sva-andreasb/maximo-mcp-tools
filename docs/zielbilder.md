@@ -126,6 +126,11 @@ also entweder Demo-Einträge für die Person von `claudeai` anlegen oder als WIL
 **Entschieden (2026-11-30):** automatische Berechnung statt Button. **Offen:** Kommen in Self Serve hochgeladene Anhänge
 schon vor dem AddToCart am SR an (sonst schlägt die Anhang-Prüfung immer fehl)?
 
+**Umgesetzt (2026-12-04):** Dialog `CXFEASS` (Rechnungsnummer, Leistungsdatum, Begründung, Anhänge), Positionsliste mit
+automatischer Summe als Self-Serve-Anpassung 7 (Script `CXFEAAPI`), `OFFSUBMITSCRIPT = CXOFFFEA_SUBMIT`. Die Kopf-Felder
+Telefon, E-Mail, IBAN, BIC, Typ und USt-ID werden nicht gebaut. Die Summe läuft über `CXFEAAPI` statt über Launch Points.
+**Nicht abgenommen:** Absenden mit Anhang bis zur angelegten SR. Stand, Beobachtungen und offene Punkte: `offers/CXFEA/README.md`.
+
 ## Reihenfolge und erster Schritt je Angebot
 
 1. **CXJUMP:** Link statt Button. Klein, zeigt, ob Static Text mit Parametern in Self Serve funktioniert.

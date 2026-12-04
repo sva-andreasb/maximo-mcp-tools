@@ -1,1 +1,3 @@
 *.mp4
+.env.selfserve
+__pycache__/

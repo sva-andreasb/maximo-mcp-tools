@@ -35,3 +35,10 @@
 - Nächste Angebote: CXLICOFF (Dialog `cxlicoff`) und CXFEA (Dialog `CXFEA`), siehe `docs/zielbilder.md`.
 - Tests: `tests/selfserve/` laufen gegen das Livesystem und legen bei jedem Lauf Entwurfs-SRs für `claudeai` an.
 
+## Update 2026-12-04: CXFEA weitgehend umgesetzt (Zwischenstand zur Übergabe)
+- Fertig: Dialog `CXFEASS`, Script `CXFEAAPI`, Self-Serve-Anpassung 7 (Positionsliste, Revision 13), `OFFSUBMITSCRIPT=CXOFFFEA_SUBMIT`.
+- Im Test geprüft: Positionen hinzufügen, ändern, löschen, Gesamtbetrag, Ablehnung ohne Anhang.
+- **Nicht abgenommen:** Absenden mit Anhang bis zur SR, Langbeschreibung, Anhänge an der SR, Datumsanzeige.
+  Nächster Schritt: `node tests/selfserve/cxfea-flow.js --submit --attach-first`, danach SR per `CXAIQUERY` prüfen.
+  Alles Weitere in `offers/CXFEA/README.md` unter „Offen“.
+- Angebote: CXJUMP, CXSWANTRAG, CXLICOFF laufen, CXFEA siehe oben.

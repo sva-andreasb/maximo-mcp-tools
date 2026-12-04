@@ -1,0 +1,10 @@
+{
+  "aitool": false,
+  "description": "REST-Fassade fuer das Angebot CXFEA (Positionen und Summe, Self Serve / MAF)",
+  "language": "jython",
+  "launchpoints": [],
+  "loglevel": "ERROR",
+  "script": "CXFEAAPI",
+  "status": "Draft",
+  "variables": []
+}
