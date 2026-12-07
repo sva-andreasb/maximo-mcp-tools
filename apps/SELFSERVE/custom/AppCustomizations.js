@@ -20,6 +20,12 @@ const CX_RULES = [
   { when: 'CX_SWANTRAG_LOCAL', equals: 'Yes', target: 'CX_SWANTRAG_ASSET' } // CXSWANTRAG: Lokale Installation
 ];
 
+// Angebotsweise Oberflaeche: Reiter "Offering Details" weg (erster eigener Reiter wird geoeffnet),
+// Tabelle "Add Building" (Custom-Tabellen des Dialogs) und Anhaenge ausblenden.
+const CX_OFFER_UI = {
+  CXLICOFF: { hideDetailsTab: true, noTable: true, noAttach: true }
+};
+
 class AppCustomizations {
   applicationInitialized(app) {
     this.app = app;
@@ -69,7 +75,48 @@ class AppCustomizations {
       this.cxLoadSoftware(page).catch(e => console.log('CXSWLOOKUPIMG', e));
       [2000, 5000, 10000, 20000].forEach(ms => setTimeout(() => this.cxApplyRules(page), ms));
       this.cxFeaStart(page);
+      this.cxOfferUiStart(page);
     }
+  }
+
+  cxOfferUiStart(page) {
+    page.state.cxNoTable = false;
+    page.state.cxNoAttach = false;
+    page.cxTabShift = 0;
+    if (page.cxUiTimer) clearInterval(page.cxUiTimer);
+    let tries = 0;
+    page.cxUiTimer = setInterval(() => {
+      tries++;
+      const itemnum = String(page.state.itemnum || '').toUpperCase();
+      const tabsDs = page.datasources.dynamicTabDS;
+      const tabs = tabsDs ? tabsDs.getItems() : [];
+      // Reiter erst anfassen, wenn sie mit Labels geladen sind (anfangs steht ein leerer Platzhalter drin)
+      if (itemnum && tabs.length > 1 && tabs.every(t => t.label)) {
+        clearInterval(page.cxUiTimer);
+        const cfg = CX_OFFER_UI[itemnum];
+        if (cfg) this.cxOfferUiApply(page, cfg).catch(e => console.log('cx ui', e));
+      } else if (tries > 60) clearInterval(page.cxUiTimer);
+    }, 500);
+  }
+
+  async cxOfferUiApply(page, cfg) {
+    page.state.cxNoTable = !!cfg.noTable;
+    page.state.cxNoAttach = !!cfg.noAttach;
+    if (!cfg.hideDetailsTab) return;
+    const ds = page.datasources.dynamicTabDS;
+    const tabs = ds.getItems();
+    const det = tabs.find(t => t.label === page.state.offeringDetailsText || /^(Offering Details|Details des Angebots)$/i.test(t.label || ''));
+    if (!det) return;
+    const rest = tabs.filter(t => t !== det).map(t => Object.assign({}, t));
+    if (!rest.length) return;
+    // Nur ein fuehrender Reiter wird unterstuetzt (Offering Details steht immer vorne).
+    if (tabs.indexOf(det) !== 0) return;
+    page.state.activetab = rest;
+    await ds.load({ src: rest, noCache: true });
+    page.cxTabShift = 1;
+    page.state.selectedTabIndex = 0;
+    const ctrl = this.cxController(page);
+    if (ctrl && ctrl.showSelectedTab) ctrl.showSelectedTab(0);
   }
 
   cxController(page) {
@@ -89,6 +136,8 @@ class AppCustomizations {
     if (typeof ctrl.showSelectedTab === 'function') {
       const origTab = ctrl.showSelectedTab.bind(ctrl);
       ctrl.showSelectedTab = function (e) {
+        // Die Reiterleiste meldet die Position. Ist vorne ein Reiter ausgeblendet (CX_OFFER_UI), um diesen versetzen.
+        if (typeof e === 'number' && page.cxTabShift) e = e + page.cxTabShift;
         const r = origTab(e);
         self.cxTabChanged(page, e).catch(err => console.log('CXSWLICENSES', err));
         return r;

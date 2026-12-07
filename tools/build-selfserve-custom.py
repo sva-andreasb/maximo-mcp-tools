@@ -153,5 +153,8 @@ FEABOX = """<box hidden="{!page.state.cxFeaOn}" direction="column" padding-top="
             </box>
             """
 once('<box border="false" id="bv2k3" ', FEABOX + '<box border="false" id="bv2k3" ')
+# 8. Angebotsweise ausblenden (page.state.cxNoTable / cxNoAttach, gesetzt in AppCustomizations.js, CX_OFFER_UI)
+once('''<box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1')}"''', '''<box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1') || page.state.cxNoTable}"''')
+once('<box hidden="{page.state.isDescriptive}" id="n_amd">', '<box hidden="{page.state.isDescriptive || page.state.cxNoAttach}" id="n_amd">')
 open(out, 'w', encoding='utf-8').write(x)
 print('geschrieben:', out)

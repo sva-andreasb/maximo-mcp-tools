@@ -7,7 +7,7 @@ fs.mkdirSync(out, { recursive: true });
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   const rec = []; const errs = [];
-  p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 300)); });
+  p.on('console', m => { if (m.type() === 'error' || /^cx ui/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   p.on('response', async r => { if (/oslc\/(os|script)\/|CDUI/i.test(r.url()) && r.request().method() !== 'GET' || /CDUI/.test(r.url())) { let body = ''; try { body = await r.text(); } catch (e) {} rec.push({ url: r.url().slice(0, 200), method: r.request().method(), req: (r.request().postData() || '').slice(0, 3000), status: r.status(), body: body.slice(0, 20000) }); } });
   await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
   await p.getByPlaceholder(/username/i).fill(process.env.MAXIMO_SS_USER); await p.getByPlaceholder(/password/i).fill(process.env.MAXIMO_SS_PASSWORD);

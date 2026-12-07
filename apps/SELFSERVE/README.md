@@ -95,3 +95,13 @@ nach No unsichtbar). Revision 5 (2026-12-02 14:31 UTC).
   Dessen Schlussmeldung `BUILD_FAILURE_ERROR` kann veraltet sein. Maßgeblich: neue Revision in `MAFAPPDATA` und
   `node tools/appconfig/buildlog.js <statedir> [APP]` (lädt das Build-Log-ZIP).
 - Test: `node tests/selfserve/cxfea-flow.js`, Details in `offers/CXFEA/README.md`.
+
+## Anpassung 8: Oberfläche je Angebot (CX_OFFER_UI, 2026-12-07)
+
+- `CX_OFFER_UI` in `AppCustomizations.js` steuert je Angebot: `hideDetailsTab` (Reiter „Offering Details“ entfernen und den
+  ersten eigenen Reiter öffnen), `noTable` (Ersatztabelle „Add Building“ `bv2k3` aus), `noAttach` (Anhänge `n_amd` aus).
+  Aktiv für CXLICOFF.
+- Die Reiterleiste meldet beim Klick die **Position**, Self Serve rechnet daraus den Reiter (`index = Position - 1`). Nach dem
+  Entfernen des vorderen Reiters versetzt `showSelectedTab` deshalb um `page.cxTabShift`.
+- Die Reiter erst anfassen, wenn sie mit Labels geladen sind; anfangs enthält `dynamicTabDS` einen leeren Platzhalter.
+- Die beiden `hidden`-Bedingungen in `app.xml` setzt `tools/build-selfserve-custom.py` (Schritt 8).

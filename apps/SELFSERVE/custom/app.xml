@@ -3259,7 +3259,7 @@
               </button-group>
               <label label="Gesamtbetrag EUR (brutto): {page.state.cxFeaTotal}" theme="header-x-small" id="cxfeatot"/>
             </box>
-            <box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1')}" direction="column">
+            <box border="false" id="bv2k3" hidden="{!(page.state.selectedIndex == '-1') || page.state.cxNoTable}" direction="column">
               <label hidden="{!page.state.isOfferingTableState}" label="{page.state.offeringTableActionState ? page.state.tableSection : page.state.addBuilding}" theme="large" id="rjbyq"/>
               <box hidden="{!page.state.isOfferingTableState}" id="zv36v">
                 <adaptive-row id="bza3_">
@@ -3314,7 +3314,7 @@
                 </box>
               </panel> -->
               <panel id="zy7mv">
-                <box hidden="{page.state.isDescriptive}" id="n_amd">
+                <box hidden="{page.state.isDescriptive || page.state.cxNoAttach}" id="n_amd">
                   <adaptive-row id="rq3z7">
                     <adaptive-column id="zrxrr" large-horizontal-align="start" small-width="100" medium-width="100" large-width="50" xlarge-width="40">
                       <box direction="column" id="wmn35" fill-parent="true">

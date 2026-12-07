@@ -14,6 +14,8 @@ Abgenommen per `tests/selfserve/cxlicoff-flow.js --submit` (SR 1299, Status APPR
 | Ja/Nein schließen sich aus | Attribut-Launch-Points CLYYES, CLYNO, CLNYES, CLNNO auf `CXLICOFFBUTTONCHECK` (2026-12-03 angelegt) |
 | Auswertung beim Absenden | `PMSCOFFERING.OFFSUBMITSCRIPT = CXLICOFFSRCHANGES` (2026-12-03 gesetzt) |
 
+| Nur die beiden Reiter (kein „Offering Details“, keine Tabelle „Add Building“, keine Anhänge) | Self-Serve-Anpassung 8 (`CX_OFFER_UI`, 2026-12-07) |
+
 ## Erkenntnisse
 
 - **Self Serve ruft das ADDTOCARTSCRIPT nicht auf.** Es läuft dort nur das `OFFSUBMITSCRIPT` des Angebots, beim Absenden,
