@@ -75,6 +75,20 @@ Hilfsprogramme: `tests/selfserve/diag-cxfea.js` (Seitenaufbau), `tests/selfserve
 dabei keine Sperre und kein Neuladen, nur Summen und Gesamtbetrag werden aktualisiert. Offene Eingaben werden vor
 Hinzufügen, Löschen und Absenden gesendet (`cxFeaFlush`). Test: `tests/selfserve/cxfea-typing.js` (tippt Taste für Taste).
 
+## Behoben 2026-12-07: Absenden nach Ablehnung, Datumsfeld, Begründung
+
+Abgenommen mit `node tests/selfserve/cxfea-flow.js --submit`: SR 1362 in Status APPR, Langbeschreibung mit Tabelle,
+Gesamtbetrag, Anhang `beleg.txt` (DOCLINKS) und Begründung.
+
+- **Pflichtprüfung im Browser** (`cxFeaPrecheck` im Submit-Wrapper): Anhang (wartende Uploads in `offeringAttachmentDS`
+  oder schon gespeicherte `doclinks` der SR) und Begründung (`SR.pmscreporteddetails`, Text-Area bindet an `item.tablevalue`).
+  Lehnt erst der Server ab, verwirft Self Serve den Entwurf und ein zweites Absenden scheitert. Die Prüfung in
+  `CXOFFFEA_SUBMIT` bleibt als Absicherung. Hinweis: Anhänge lädt Self Serve erst beim Absenden hoch (`attachFile`).
+- **Datumsfeld** (`cxKeepClientDates`): CDUICRUPDATE liefert das Datum im Kurzformat des Benutzers (`12/1/26`, `24.12.26`),
+  Self Serve liest es als Jahr/Monat/Tag. Die Antwort bekommt jetzt den Browser-Wert zurück.
+- **Begründung fehlte in der Langbeschreibung:** `SR.PMSCREPORTEDDETAILS` ist nicht persistent und im Submit-Script leer.
+  `CXOFFFEA_SUBMIT` 1.6 nimmt dann die bisherige Langbeschreibung (dort steht die Begründung).
+
 ## Offen
 
 1. **Absenden mit Anhang.** Beobachtung im Test: Nach dem abgelehnten Absenden (ohne Anhang) ist die Entwurfs-SR 1348 weg,

@@ -2,7 +2,7 @@
 # Name: CXOFFFEA_SUBMIT
 # Beschreibung: SubmitScript für Angebot CXFEA
 # Autor: Andreas Brieke, SVA GmbH (andreas.brieke@sva.de)
-# Version 1.5
+# Version 1.6 (2026-12-07: Begruendung in Self Serve aus der Langbeschreibung)
 #
 
 from java.text import NumberFormat
@@ -93,7 +93,12 @@ if rc == 1:
     doclinks += u"</ul>"
     text.append(doclinks)
     text.append(u"")
-    text.append(u"<b>Begründung</b>: {}".format(sr.getString("PMSCREPORTEDDETAILS")))
+    # 2026-12-07: In Self Serve ist PMSCREPORTEDDETAILS (nicht persistent) hier leer, die Begruendung steht dann bereits
+    # in der Langbeschreibung (die gleich ueberschrieben wird). Deshalb von dort uebernehmen.
+    reason = sr.getString("PMSCREPORTEDDETAILS")
+    if not reason:
+        reason = sr.getString("DESCRIPTION_LONGDESCRIPTION")
+    text.append(u"<b>Begründung</b>: {}".format(reason))
     sr.setValue("DESCRIPTION_LONGDESCRIPTION",u"<br />\n".join(text))
 
 ScriptEngineContext.getCurrentContext().setProperty(ScriptEngineContext.OUTLOG, u"{}{}".format(rc,errmsg))

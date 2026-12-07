@@ -124,6 +124,7 @@ class AppCustomizations {
           try { window.scrollTo(0, 300); } catch (e) {}
           return;
         }
+        page.state.isNotificationShow = false;
         return origSubmit(...args);
       };
     }
@@ -296,13 +297,20 @@ class AppCustomizations {
   cxFeaPrecheck(page) {
     if (String(page.state.itemnum || '').toUpperCase() !== 'CXFEA') return '';
     const items = (page.datasources.offeringAttributesMetadata_ds && page.datasources.offeringAttributesMetadata_ds.getItems()) || [];
-    const reason = items.find(t => /pmscreporteddetails|description_longdescription/i.test(t.name || '') || /^Begr(ü|ue)ndung/i.test(t.label || ''));
-    const reasonText = reason ? String(reason.value || '').replace(/<[^>]*>/g, '').trim() : 'x';
-    if (!reasonText) return 'Bitte geben Sie eine Begründung ein';
+    // Begruendungsfeld: nach Attribut, sonst nach Label, aber keine Ueberschriften/Statictexte (die heissen auch "Begruendung").
+    const cands = items.filter(t => !t.isStaticText && !/^(section|plainhtml|hidden)$/.test(t.type || '') &&
+      (/pmscreporteddetails|description_longdescription/i.test(t.name || '') || /^Begr(ü|ue)ndung/i.test(t.label || '')));
+    // text-area bindet an item.tablevalue (so schickt Self Serve es auch beim Absenden), Textfelder an item.value
+    const hasReason = cands.some(t => String(t.tablevalue || t.value || '').replace(/<[^>]*>/g, '').trim());
+    if (cands.length && !hasReason) return 'Bitte geben Sie eine Begründung ein';
     const pending = page.datasources.offeringAttachmentDS;
     const nPending = pending && pending.dataAdapter ? pending.dataAdapter.items.length : 0;
     let nStored = 0;
-    try { const ds = this.app.findDatasource('attachmentResourceSR'); nStored = ds ? ds.getItems().length : 0; } catch (e) {}
+    // attachmentResourceSR enthaelt die SR selbst; schon gespeicherte Anhaenge stehen in deren doclinks.
+    try {
+      const ds = this.app.findDatasource('attachmentResourceSR');
+      (ds ? ds.getItems() : []).forEach(sr => { const d = sr && sr.doclinks; nStored += Array.isArray(d) ? d.length : (d && Array.isArray(d.member) ? d.member.length : 0); });
+    } catch (e) {}
     if (!nPending && !nStored) return 'Bitte hängen Sie die Rechnungsbelege unter "Rechnungsbeleg anhängen" an.';
     return '';
   }
