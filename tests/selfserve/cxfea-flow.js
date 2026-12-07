@@ -44,7 +44,7 @@ const check = (name, ok, info) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' '
   await dt.evaluate(el => el._flatpickr.open()); await p.waitForTimeout(1000);
   await p.locator('.flatpickr-calendar.open .flatpickr-day[aria-label="December 1, 2026"]').click({ timeout: 5000 });
   await p.waitForTimeout(3000);
-  await shot(p, '03b-datum'); check('Leistungsdatum uebernommen', (await dt.inputValue()) !== '', await dt.inputValue());
+  await shot(p, '03b-datum'); check('Leistungsdatum korrekt angezeigt (1. Dezember 2026)', /^12\/0?1\/(20)?26$/.test(await dt.inputValue()), await dt.inputValue());
   await p.getByLabel(/Begründung/).fill('Dienstreise'); await p.waitForTimeout(2000);
   if (doSubmit) {
     const body = async () => (await p.locator('body').innerText()).replace(/\s+/g, ' ');
@@ -55,6 +55,12 @@ const check = (name, ok, info) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' '
       //    ein zweiter Submit auf derselben Seite scheitert mit "no Service Request to be submitted".
       const t1 = await submit('04-submit-ohne-anhang');
       check('Submit ohne Anhang abgelehnt', /Rechnungsbelege.*anh/i.test(t1), t1.match(/Bitte h.ngen[^.]*\./i)?.[0]);
+      check('Ablehnung ohne Serveraufruf (Entwurf bleibt)', !api.some(x => /^CDUICRSUBMIT/.test(x)));
+      // Seit 2026-12-07 prueft der Browser vorher: danach Anhang anhaengen und erneut absenden, muss durchlaufen.
+      await upload(); await p.waitForTimeout(2000);
+      const t1b = await submit('04b-submit-nach-anhang');
+      const err = t1b.match(/(CTGRC\d+E[^.]*\.|An error occurred[^.]*|Bitte [^.]*\.)/)?.[0];
+      check('Zweites Absenden mit Anhang erfolgreich', !err && api.some(x => /^CDUICRSUBMIT.*rdfs:member/.test(x)), err || '');
     } else {
       // 2. Anhang VOR dem Submit hochladen: kommt er an der SR an, laeuft der Submit durch
       await upload(); await p.getByLabel(/Begründung/).fill('Dienstreise nach Berlin'); await p.waitForTimeout(3000);

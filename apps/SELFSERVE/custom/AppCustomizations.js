@@ -98,6 +98,7 @@ class AppCustomizations {
       if (typeof ctrl[fn] !== 'function') return;
       const o = ctrl[fn].bind(ctrl);
       ctrl[fn] = async function (...args) {
+        if (fn === 'updateOfferingAttributesDS') self.cxKeepClientDates(args[0], args[1]);
         const r = await o(...args);
         self.cxApplyRules(page);
         // Beim Laden fuellt Self Serve die Felder teils erst danach: nachziehen.
@@ -112,7 +113,19 @@ class AppCustomizations {
     // Vor dem Absenden noch nicht gesendete Positions-Eingaben speichern.
     if (typeof ctrl.submit === 'function') {
       const origSubmit = ctrl.submit.bind(ctrl);
-      ctrl.submit = async function (...args) { await self.cxFeaFlush(page); return origSubmit(...args); };
+      ctrl.submit = async function (...args) {
+        await self.cxFeaFlush(page);
+        // CXFEA: Pflichtpruefung schon im Browser. Lehnt erst der Server ab (CXOFFFEA_SUBMIT), ist der Entwurf danach weg
+        // und ein zweites Absenden scheitert mit "there is no Service Request to be submitted".
+        const msg = self.cxFeaPrecheck(page);
+        if (msg) {
+          page.state.isNotificationShow = true;
+          page.state.notificationMsg = msg;
+          try { window.scrollTo(0, 300); } catch (e) {}
+          return;
+        }
+        return origSubmit(...args);
+      };
     }
     ctrl.cxFeaAdd = async () => { await self.cxFeaFlush(page); return self.cxFeaRun(page, 'add', {}); };
     ctrl.cxFeaDelete = async id => { await self.cxFeaFlush(page); return self.cxFeaRun(page, 'delete', { id: String(id) }); };
@@ -279,6 +292,21 @@ class AppCustomizations {
     }, 600);
   }
 
+  // Gleiche Pruefungen wie CXOFFFEA_SUBMIT, aber vor dem Senden. Liefert die Meldung oder ''.
+  cxFeaPrecheck(page) {
+    if (String(page.state.itemnum || '').toUpperCase() !== 'CXFEA') return '';
+    const items = (page.datasources.offeringAttributesMetadata_ds && page.datasources.offeringAttributesMetadata_ds.getItems()) || [];
+    const reason = items.find(t => /pmscreporteddetails|description_longdescription/i.test(t.name || '') || /^Begr(ü|ue)ndung/i.test(t.label || ''));
+    const reasonText = reason ? String(reason.value || '').replace(/<[^>]*>/g, '').trim() : 'x';
+    if (!reasonText) return 'Bitte geben Sie eine Begründung ein';
+    const pending = page.datasources.offeringAttachmentDS;
+    const nPending = pending && pending.dataAdapter ? pending.dataAdapter.items.length : 0;
+    let nStored = 0;
+    try { const ds = this.app.findDatasource('attachmentResourceSR'); nStored = ds ? ds.getItems().length : 0; } catch (e) {}
+    if (!nPending && !nStored) return 'Bitte hängen Sie die Rechnungsbelege unter "Rechnungsbeleg anhängen" an.';
+    return '';
+  }
+
   // Offene Eingaben sofort senden (vor Hinzufuegen, Loeschen und Absenden).
   async cxFeaFlush(page) {
     const p = page.cxFeaPending || {};
@@ -291,6 +319,22 @@ class AppCustomizations {
       const row = (page.state.cxFeaRows || []).find(r => String(r._id) === id);
       if (row) await this.cxFeaRun(page, 'set', { id, field, value: String(row[field]) });
     }
+  }
+
+  // Datumsfelder: Der Server antwortet bei CDUICRUPDATE mit dem Datum im Kurzformat des Benutzers (z. B. 24.12.26 oder 12/1/26).
+  // Self Serve liest das als Jahr/Monat/Tag und zeigt 26.12.24 (Jahr 2024). Ist im Browser schon ein Wert gesetzt,
+  // behalten wir ihn: der Server hat ihn ja gerade von uns bekommen.
+  cxKeepClientDates(resp, ds) {
+    try {
+      const rows = resp && resp['spi:pmscitemdialog'];
+      if (!rows || !ds || !ds.getItems) return;
+      const items = ds.getItems();
+      rows.forEach(r => {
+        if (!r || !r.datevalue) return;
+        const it = items.find(i => i.name === r['spi:offeringattr'] && i.type === 'calendar');
+        if (it && it.value) r.datevalue = it.value;
+      });
+    } catch (e) { console.log('cx dates', e); }
   }
 
   cxApplyRules(page) {
