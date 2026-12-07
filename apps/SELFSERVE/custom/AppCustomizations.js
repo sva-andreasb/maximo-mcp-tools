@@ -80,6 +80,11 @@ class AppCustomizations {
   }
 
   cxOfferUiStart(page) {
+    // Zustand der Angebots-Anpassungen beim Oeffnen jedes Angebots zuruecksetzen (die Seite wird wiederverwendet).
+    page.state.cxLoTab = '';
+    page.state.cxLo_yes = [];
+    page.state.cxLo_no = [];
+    page.state.cxShowLic = false;
     page.state.cxNoTable = false;
     page.state.cxNoAttach = false;
     page.cxTabShift = 0;
@@ -188,7 +193,9 @@ class AppCustomizations {
     const tabs = page.datasources.dynamicTabDS ? page.datasources.dynamicTabDS.getItems() : [];
     const tab = tabs.find(t => t.index === index - 1);
     const label = (tab && tab.label) || '';
-    const lo = /^Marked as Yes/i.test(label) ? 'YES' : (/^Marked as No/i.test(label) ? 'NO' : '');
+    // Nur fuer CXLICOFF: Self Serve nutzt dieselbe Seite fuer alle Angebote, Zustand darf nicht mitwandern.
+    const isLo = String(page.state.itemnum || '').toUpperCase() === 'CXLICOFF';
+    const lo = !isLo ? '' : (/^Marked as Yes/i.test(label) ? 'YES' : (/^Marked as No/i.test(label) ? 'NO' : ''));
     page.state.cxLoTab = lo;
     if (lo) this.cxLoRun(page, 'load', {}).catch(err => console.log('CXLICOFFAPI', err));
     const show = !!(tab && /zugeordnete Lizenzen/i.test(tab.label || ''));
@@ -210,6 +217,7 @@ class AppCustomizations {
 
   // ---- CXLICOFF
   async cxLoRun(page, action, params) {
+    if (String(page.state.itemnum || '').toUpperCase() !== 'CXLICOFF') { page.state.cxLoTab = ''; return; }
     const ticketid = page.state.ticketID;
     if (!ticketid) { page.state.cxLoInfo = 'Der Antrag wird noch angelegt, bitte kurz warten.'; return; }
     page.state.cxLoBusy = true;

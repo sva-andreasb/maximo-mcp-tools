@@ -105,3 +105,6 @@ nach No unsichtbar). Revision 5 (2026-12-02 14:31 UTC).
   Entfernen des vorderen Reiters versetzt `showSelectedTab` deshalb um `page.cxTabShift`.
 - Die Reiter erst anfassen, wenn sie mit Labels geladen sind; anfangs enthält `dynamicTabDS` einen leeren Platzhalter.
 - Die beiden `hidden`-Bedingungen in `app.xml` setzt `tools/build-selfserve-custom.py` (Schritt 8).
+- **Stolperfalle (2026-12-07):** Self Serve verwendet die Seite `offering` für alle Angebote weiter, `page.state` bleibt
+  erhalten. Zustände der Anpassungen (`cxLoTab`, `cxShowLic`, …) werden deshalb in `cxOfferUiStart` beim Öffnen jedes
+  Angebots zurückgesetzt, und `cxLoRun` läuft nur bei CXLICOFF. Test: `tests/selfserve/offer-switch.js`.
