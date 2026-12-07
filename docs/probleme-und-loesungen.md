@@ -81,6 +81,31 @@ und in `docs/self-serve-dialog-parser.md`.
 | F9 | Fokus sprang beim Tippen in Positionen auf „Position hinzufügen“. | Speichern erst nach Tipp-Pause, ohne Neuladen der Liste | Unsere Anpassung |
 | F10 | Script nutzte Feld `COUNT`, die Tabelle hat `AMOUNT`. | Scripts korrigiert | Angebot |
 
+## Empfehlung: Cases bei IBM
+
+Reihenfolge nach Wirkung auf eine größere Migration. Jeder Case sollte die Maximo-Version (9.2, Self Serve aus dem Testsystem),
+ein Minimalbeispiel (Angebot plus Dialog-XML oder Script) und den Netzwerkmitschnitt (`CDUI*`-Aufrufe) enthalten. Die
+Testskripte unter `tests/selfserve/` liefern Mitschnitte und Screenshots.
+
+| Prio | Case (Titelvorschlag) | Erwartet | Tatsächlich | Bezug | Workaround heute |
+|---|---|---|---|---|---|
+| 1 | Self Serve does not run the offering ADDTOCARTSCRIPT | ADDTOCARTSCRIPT läuft beim Absenden wie im Self-Service-Center | läuft nicht, nur OFFSUBMITSCRIPT | 4 | Script zusätzlich als OFFSUBMITSCRIPT |
+| 1 | Date specification shows day and year swapped after CDUICRUPDATE | gewähltes Datum bleibt stehen | Antwort im Benutzer-Kurzformat wird als J/M/T gelesen (24.12.26 → 26.12.24) | 9 | App-Anpassung |
+| 1 | Draft SR is lost when the submit validation script rejects | Entwurf bleibt, Benutzer korrigiert und sendet erneut | Entwurf weg, zweiter Versuch: „no Service Request to be submitted“ | 6 | Prüfung im Browser |
+| 2 | `<section label>` in first tab breaks offering page | Seite rendert, Label als Überschrift | JS-Fehler `reading 'label'`, Reiter tot | 2 | Labels durch statictext ersetzen |
+| 2 | Hidden/required set by server scripts is overwritten by the client | Serverwerte aus Launch Points gelten | Client schickt eigene Flags, Server übernimmt sie | 7 | Regeln im Browser |
+| 2 | ALLOWUSERATTACHMENTS / ALLOWFEEDBACK not honoured | Anhänge bzw. Reviews ausgeblendet | immer sichtbar | 10 | App-Anpassung |
+| 2 | Custom tables of the offering dialog not shown, fixed heading „Add Building“ | Tabelle mit Daten der Relationship und eigener Überschrift | leere Tabelle „Add Building“ im Reiter Offering Details | 11, L1, S4 | App-Anpassung |
+| 2 | PMSCREPORTEDDETAILS empty in OFFSUBMITSCRIPT | Wert aus dem Dialog im Script lesbar | leer, steht nur in der Langbeschreibung | F8 | Script liest Langbeschreibung |
+| 3 | HIDDEN in PMSCITEMDIALOG and sigoptions do not hide specifications; allowaddtocart=false does not hide Submit | Feld bzw. Submit ausgeblendet | sichtbar | 14, J3, J5 | keiner |
+| 3 | statictext with datasrc without relationship breaks CDUIDRAFTCR | Text wird angezeigt oder ignoriert | `BMXAA4187E relationship NULL`, erster Reiter leer | 3 | Element entfernen |
+| 3 | Documentation: supported dialog elements and script hooks in Self Serve | Liste, was aus Custom-Dialogen übernommen wird (Buttons, `mxevent`, `helpgrid`, `richtexteditor`, Lookups), und welche Scripts laufen | stilles Ignorieren, keine Meldung | 1, F2, S2 | eigene Analyse (`docs/self-serve-dialog-parser.md`) |
+
+**Nicht als Case, erst selbst klären:**
+- Problem 15 (`bob`, `CTGRC2508E`): erst offene Sessions und Benutzereinstellungen prüfen. Bleibt der Fehler, als Case mit Vergleich `bob`/`claudeai`.
+- Problem 5 (`save()` in Prepopulation) und 8 (Init-Launch-Point auf TICKETSPEC): eher Hinweis an IBM bzw. Teil des Dokumentations-Cases, kein Fehler im engeren Sinn.
+- Problem 16 und 17 betreffen unsere eigene App-Anpassung bzw. das Werkzeug, kein Case.
+
 ## Werkzeuge und Zugang (keine Angebotsprobleme)
 
 | Problem | Behebung |
