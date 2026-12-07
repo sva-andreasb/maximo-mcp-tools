@@ -49,7 +49,7 @@ Annahme ohne Beleg: der größte Teil fällt in A bis D. Wenn mehr als etwa 15 A
 - In Paketen von 20 bis 30 Angeboten: konvertieren, importieren, Scripts umstellen, automatisch testen.
 - **Automatischer Test je Angebot:** Angebot öffnen, keine JS-Fehler, alle Spezifikationen sichtbar, Pflichtfelder,
   Absenden erzeugt SR mit den erwarteten Werten. Daraus ein Bericht je Paket.
-- Wechsel zwischen Angeboten in derselben Sitzung testen (Problem 16).
+- Wechsel zwischen Angeboten in derselben Sitzung testen (Problem 15).
 
 ### Phase 4: Sonderfälle E (je nach Anzahl, ca. 1–3 Tage je Angebot)
 - Je Angebot: Zielbild mit dem Fachbereich, kleines REST-Script, Konfiguration der Tabellen-Komponente, Abnahme.
@@ -72,13 +72,60 @@ Annahme ohne Beleg: der größte Teil fällt in A bis D. Wenn mehr als etwa 15 A
 Mit KI-Unterstützung wie im Piloten sind vor allem Phase 1, 2 und 3 deutlich schneller. Fachliche Klärung und Abnahme
 bleiben der Engpass.
 
+## Vergleich: rein manuelle Umsetzung
+
+„Manuell“ heißt hier: ein Maximo-Entwickler arbeitet ohne Analyse-Script, ohne Dialog-Konverter, ohne Massenläufe und ohne
+automatische Tests. Jedes Angebot wird einzeln im Application Designer, in den Automatisierungsscripts und in der
+Application configuration umgebaut und von Hand getestet. Die Werte sind grobe Schätzungen aus den Piloten, nicht gemessen.
+
+### Aufwand je Angebot
+
+| Klasse | Mit Werkzeugen (oben) | Manuell | Warum mehr |
+|---|---|---|---|
+| A | Minuten | ca. 1 h | Angebot öffnen, Spezifikationen und Absenden von Hand prüfen |
+| B | ca. 0,5 h | 2–4 h | Dialog exportieren, XML von Hand umbauen, importieren, mehrfach nachbessern |
+| C | 1–2 h | 3–5 h | Scripts lesen, Logik nach OFFSUBMITSCRIPT verschieben, `save()` finden, SR-Ergebnis prüfen |
+| D | 1–2 h | 4–8 h | Bedingungen als JavaScript in der App-Anpassung je Angebot, jedes Mal veröffentlichen und testen |
+| E | 1–3 Tage | 4–8 Tage | Tabelle, Buttons und REST-Script je Angebot einzeln, ohne generische Komponente |
+| F | ca. 1 h | 2–3 h | wie B, plus Submit ausblenden |
+
+Dazu kommen einmalige Aufwände, die auch manuell anfallen: die Self-Serve-Interna verstehen (in den Piloten der größte
+Teil der Zeit), die App-Anpassung aufsetzen und die Abnahme. Allein die 4 Piloten hätten manuell schätzungsweise
+4–6 Wochen gedauert statt gut einer Woche.
+
+### Gesamtschätzung manuell (eine Person)
+
+Beispielrechnung für das mittlere Szenario (130 Angebote, 20 in E, Rest grob A 30, B 40, C 20, D 15, F 5):
+
+| Block | Rechnung | Stunden |
+|---|---|---|
+| Bestandsaufnahme von Hand | 130 × ca. 1 h | ca. 130 |
+| Einarbeitung Self Serve, App-Anpassung aufsetzen | einmalig 4–5 Wochen | ca. 180 |
+| A, B, C, D, F | 30×1 + 40×3 + 20×4 + 15×6 + 5×2,5 | ca. 330 |
+| E | 20 × ca. 6 Tage | ca. 960 |
+| Abnahme, Transport, Schulung | wie Phase 5, etwas mehr Nacharbeit | ca. 100 |
+| **Summe** | | **ca. 1.700 h, rund 42 Personenwochen** |
+
+| Szenario | Mit Werkzeugen (oben) | Manuell |
+|---|---|---|
+| günstig | ca. 10–12 Wochen | ca. 25–30 Wochen |
+| mittel | ca. 14–16 Wochen | ca. 40–45 Wochen |
+| ungünstig | 20+ Wochen | 60+ Wochen |
+
+Der Unterschied kommt vor allem aus drei Stellen: Klasse E ohne generische Tabellen-Komponente, die Bestandsaufnahme ohne
+Analyse-Script und die Tests. Der letzte Punkt wirkt auch nach dem Projekt: Nach jedem Maximo- oder Self-Serve-Update müssten
+ohne Testsuite alle Angebote von Hand geprüft werden, bei 130 Angeboten ca. 1–2 Wochen je Update.
+
+Mehrere Personen verkürzen die Laufzeit, aber nicht den Aufwand. Klasse E und die fachliche Abnahme lassen sich nur
+begrenzt parallelisieren.
+
 ## Risiken und offene Punkte
 
 - **Produktlücken bei IBM melden:** ADDTOCART wird nicht aufgerufen, Datum vertauscht, Schalter Anhänge/Feedback,
   `HIDDEN`/Sigoptions ohne Wirkung, Entwurf nach Ablehnung weg. Mit IBM-Fixes fallen Teile der App-Anpassung weg.
 - **Updates von Maximo/Self Serve:** Die App-Anpassung hängt an internen Namen (`OfferingController`, IDs wie `bv2k3`, `q9p4w`).
   Nach jedem Update muss die Testsuite laufen. Je weniger Anpassung, desto geringer das Risiko.
-- **Benutzer und Rechte:** Problem 15 (`bob`, `CTGRC2508E`) vor dem Rollout klären, sonst trifft es echte Benutzer.
+- **Benutzer und Rechte:** Vor dem Rollout mit echten Benutzern testen (Standardstandort, Rechte auf SRMSSCTR, offene Sessions).
 - **Webclient parallel:** Solange das Self-Service-Center noch genutzt wird, müssen Original-Dialoge und Scripts weiter
   funktionieren. Deshalb immer `…SS`-Kopien, Original unverändert.
 - **Testdaten:** Für Angebote mit Daten-Prepopulation (wie CXLICOFF) braucht es Testdaten je Benutzer.
