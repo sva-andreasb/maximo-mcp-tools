@@ -68,6 +68,13 @@ bis zum Ende ausgewertet** (die Sitzung wurde abgebrochen). Er ist der nächste 
 
 Hilfsprogramme: `tests/selfserve/diag-cxfea.js` (Seitenaufbau), `tests/selfserve/diag-date.js` (Datumsfeld).
 
+## Behoben 2026-12-07: Fokus sprang beim Tippen auf „Position hinzufügen“
+
+`smart-input on-change` feuert bei jedem Tastendruck. Jede Taste löste `CXFEAAPI set` aus, sperrte die Buttons
+(`cxFeaBusy`) und lud die Positionsliste neu, dadurch verlor das Feld den Fokus. Jetzt: Speichern erst nach 600 ms Tipp-Pause,
+dabei keine Sperre und kein Neuladen, nur Summen und Gesamtbetrag werden aktualisiert. Offene Eingaben werden vor
+Hinzufügen, Löschen und Absenden gesendet (`cxFeaFlush`). Test: `tests/selfserve/cxfea-typing.js` (tippt Taste für Taste).
+
 ## Offen
 
 1. **Absenden mit Anhang.** Beobachtung im Test: Nach dem abgelehnten Absenden (ohne Anhang) ist die Entwurfs-SR 1348 weg,

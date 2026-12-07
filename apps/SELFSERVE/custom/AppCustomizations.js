@@ -109,8 +109,13 @@ class AppCustomizations {
     ctrl.cxLoSetRow = arg => self.cxLoRun(page, 'set', { table: arg.table, id: String(arg.id), field: arg.field, value: arg.value ? '1' : '0' });
     ctrl.cxLoMark = field => self.cxLoMark(page, field);
     ctrl.cxLoSave = () => self.cxLoRun(page, 'save', {});
-    ctrl.cxFeaAdd = () => self.cxFeaRun(page, 'add', {});
-    ctrl.cxFeaDelete = id => self.cxFeaRun(page, 'delete', { id: String(id) });
+    // Vor dem Absenden noch nicht gesendete Positions-Eingaben speichern.
+    if (typeof ctrl.submit === 'function') {
+      const origSubmit = ctrl.submit.bind(ctrl);
+      ctrl.submit = async function (...args) { await self.cxFeaFlush(page); return origSubmit(...args); };
+    }
+    ctrl.cxFeaAdd = async () => { await self.cxFeaFlush(page); return self.cxFeaRun(page, 'add', {}); };
+    ctrl.cxFeaDelete = async id => { await self.cxFeaFlush(page); return self.cxFeaRun(page, 'delete', { id: String(id) }); };
     ctrl.cxFeaChange = arg => self.cxFeaChange(page, arg);
     ctrl.cxCloseSoftwareLookup = () => self.cxCloseSoftwareLookup(page);
     ctrl.cxPatched = true;
@@ -206,7 +211,9 @@ class AppCustomizations {
   async cxFeaRun(page, action, params) {
     const ticketid = page.state.ticketID;
     if (!ticketid) return;
-    page.state.cxFeaBusy = true;
+    // Beim Tippen (set) die Buttons nicht sperren und die Liste nicht neu laden: sonst verliert das Eingabefeld den Fokus.
+    const quiet = action === 'set';
+    if (!quiet) page.state.cxFeaBusy = true;
     try {
       const body = Object.assign({ action, ticketid: String(ticketid) }, params);
       const res = await this.app.client.restclient.post('script/CXFEAAPI', { body });
@@ -215,10 +222,27 @@ class AppCustomizations {
         return res;
       }
       page.state.cxFeaInfo = '';
-      await this.cxFeaShow(page, res.state);
+      if (quiet) this.cxFeaUpdateInPlace(page, res.state); else await this.cxFeaShow(page, res.state);
       return res;
     } finally {
-      page.state.cxFeaBusy = false;
+      if (!quiet) page.state.cxFeaBusy = false;
+    }
+  }
+
+  // Nur Summen und Gesamtbetrag aktualisieren, Eingabefelder bleiben unangetastet (Fokus bleibt erhalten).
+  cxFeaUpdateInPlace(page, state) {
+    const rows = (state && state.rows) || [];
+    const byId = {};
+    rows.forEach(r => { byId[String(r.id)] = r; });
+    (page.state.cxFeaRows || []).forEach(r => { const n = byId[String(r._id)]; if (n) r.sum = n.sum; });
+    page.datasources.cx_fea_ds.getItems().forEach(it => { const n = byId[String(it._id)]; if (n && it.sum !== n.sum) it.sum = n.sum; });
+    page.state.cxFeaTotal = (state && state.total) || '0.00';
+    const meta = page.datasources.offeringAttributesMetadata_ds;
+    if (meta) {
+      meta.getItems().forEach(t => {
+        if (t.name === 'CXFEA_GESAMTBRUTTO') { t.value = (state && state.total) || ''; t.hiddenModel = true; t.requiredModel = false; }
+        if (t.name === 'CXFEA_GERMANBRUTTO') { t.value = (state && state.totalGerman) || ''; }
+      });
     }
   }
 
@@ -244,7 +268,29 @@ class AppCustomizations {
     if (raw === undefined || raw === null) return;
     const row = (page.state.cxFeaRows || []).find(r => String(r._id) === String(arg.id));
     if (row && String(row[arg.field]) === String(raw)) return;
-    await this.cxFeaRun(page, 'set', { id: String(arg.id), field: arg.field, value: String(raw) });
+    if (row) row[arg.field] = String(raw);
+    // Erst senden, wenn 600 ms nicht getippt wurde (on-change feuert je Tastendruck).
+    page.cxFeaPending = page.cxFeaPending || {};
+    const key = arg.id + ':' + arg.field;
+    clearTimeout(page.cxFeaPending[key]);
+    page.cxFeaPending[key] = setTimeout(() => {
+      delete page.cxFeaPending[key];
+      this.cxFeaRun(page, 'set', { id: String(arg.id), field: arg.field, value: String(raw) }).catch(e => console.log('CXFEAAPI', e));
+    }, 600);
+  }
+
+  // Offene Eingaben sofort senden (vor Hinzufuegen, Loeschen und Absenden).
+  async cxFeaFlush(page) {
+    const p = page.cxFeaPending || {};
+    const keys = Object.keys(p);
+    if (!keys.length) return;
+    keys.forEach(k => clearTimeout(p[k]));
+    page.cxFeaPending = {};
+    for (const k of keys) {
+      const [id, field] = k.split(':');
+      const row = (page.state.cxFeaRows || []).find(r => String(r._id) === id);
+      if (row) await this.cxFeaRun(page, 'set', { id, field, value: String(row[field]) });
+    }
   }
 
   cxApplyRules(page) {
