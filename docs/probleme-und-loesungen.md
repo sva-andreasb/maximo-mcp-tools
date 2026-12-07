@@ -29,9 +29,8 @@ und in `docs/self-serve-dialog-parser.md`.
 | 12 | Statictexts werden als Rich-Text-Editor mit weißer Box und 150 px Mindesthöhe angezeigt. Rechts bleibt viel Platz frei. | CSS in der App-Anpassung, Zwei-Spalten-Layout | Produkt (Optik) |
 | 13 | Sigoptions am Dialog werden gegen App **SRMSSCTR** geprüft, nicht PMSCOFFER. Unbekannte Sigoption gilt als erlaubt. | Sigoptions in SRMSSCTR anlegen (Script `CXAIADDSIGOPT`) | Produkt |
 | 14 | `HIDDEN` in PMSCITEMDIALOG und Sigoptions blenden Spezifikationen nicht aus. `allowaddtocart=false` blendet Submit nicht aus. | Offen (CXJUMP), akzeptiert | Produkt |
-| 15 | Benutzer `bob` bekommt `CTGRC2508E` beim Öffnen, `claudeai` nicht. | Offen. Vermutung offene Sessions, nicht geprüft | unklar |
-| 16 | Self Serve verwendet die Angebotsseite für alle Angebote weiter, Zustand bleibt stehen. Die CXLICOFF-Tabelle erschien bei CXJUMP und CXFEA. | Zustand beim Öffnen jedes Angebots zurücksetzen, Test `offer-switch.js` | Unsere Anpassung (Ursache Produktverhalten) |
-| 17 | Build der App-Anpassung bricht bei unbekannten Attributen ab (z. B. `padding-top` an `button-group`). Das Publish-Tool meldet oft einen veralteten Build-Fehler. | Build-Log prüfen, Revision in `MAFAPPDATA` als Maßstab | Produkt (Werkzeug) |
+| 15 | Self Serve verwendet die Angebotsseite für alle Angebote weiter, Zustand bleibt stehen. Die CXLICOFF-Tabelle erschien bei CXJUMP und CXFEA. | Zustand beim Öffnen jedes Angebots zurücksetzen, Test `offer-switch.js` | Unsere Anpassung (Ursache Produktverhalten) |
+| 16 | Build der App-Anpassung bricht bei unbekannten Attributen ab (z. B. `padding-top` an `button-group`). Das Publish-Tool meldet oft einen veralteten Build-Fehler. | Build-Log prüfen, Revision in `MAFAPPDATA` als Maßstab | Produkt (Werkzeug) |
 
 ## CXJUMP – Jump to Application
 
@@ -64,7 +63,7 @@ und in `docs/self-serve-dialog-parser.md`.
 | L4 | Auswertung beim Absenden lief nicht (siehe 4). | `OFFSUBMITSCRIPT = CXLICOFFSRCHANGES` | Produkt |
 | L5 | Reiter „Details des Angebots“ mit „Add Building“ und Anhängen (siehe 11). | `CX_OFFER_UI` für CXLICOFF | Produkt |
 | L6 | Nach Ausblenden des ersten Reiters öffnete ein Klick den falschen Reiter. | Versatz in `showSelectedTab` | Unsere Anpassung |
-| L7 | CXLICOFF-Tabelle wanderte in andere Angebote (siehe 16). | Zustand zurücksetzen | Unsere Anpassung |
+| L7 | CXLICOFF-Tabelle wanderte in andere Angebote (siehe 15). | Zustand zurücksetzen | Unsere Anpassung |
 
 ## CXFEA – Erstattungen und Auslagen
 
@@ -102,9 +101,8 @@ Testskripte unter `tests/selfserve/` liefern Mitschnitte und Screenshots.
 | 3 | Documentation: supported dialog elements and script hooks in Self Serve | Liste, was aus Custom-Dialogen übernommen wird (Buttons, `mxevent`, `helpgrid`, `richtexteditor`, Lookups), und welche Scripts laufen | stilles Ignorieren, keine Meldung | 1, F2, S2 | eigene Analyse (`docs/self-serve-dialog-parser.md`) |
 
 **Nicht als Case, erst selbst klären:**
-- Problem 15 (`bob`, `CTGRC2508E`): erst offene Sessions und Benutzereinstellungen prüfen. Bleibt der Fehler, als Case mit Vergleich `bob`/`claudeai`.
 - Problem 5 (`save()` in Prepopulation) und 8 (Init-Launch-Point auf TICKETSPEC): eher Hinweis an IBM bzw. Teil des Dokumentations-Cases, kein Fehler im engeren Sinn.
-- Problem 16 und 17 betreffen unsere eigene App-Anpassung bzw. das Werkzeug, kein Case.
+- Problem 15 und 16 betreffen unsere eigene App-Anpassung bzw. das Werkzeug, kein Case.
 
 ## Werkzeuge und Zugang (keine Angebotsprobleme)
 
